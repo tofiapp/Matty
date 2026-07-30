@@ -22,6 +22,23 @@
     user-select:none;-webkit-user-select:none;
     padding-top:env(safe-area-inset-top);
   }
+  /* při otevřeném MATU vypni dekorativní animace v pozadí (šetří GPU/teplo) */
+  body.slots-on .chip-ico,
+  body.slots-on .chip-ico i,
+  body.slots-on .an-hue,
+  body.slots-on .an-flow,
+  body.slots-on .an-pan,
+  body.slots-on .an-breathe,
+  body.slots-on .an-sheen,
+  body.slots-on .an-sheen2,
+  body.slots-on .an-sheen3,
+  body.slots-on .an-spin .bsym,
+  body.slots-on .an-pulse .bsym,
+  body.slots-on .tok.shine::after,
+  body.slots-on .tb-btn.ready,
+  body.slots-on .wheel-mini.ready,
+  body.slots-on .tb-slot.ready{animation:none!important}
+  body.slots-on .felt-cards .card{transition:none}
 
   /* ---------- header ---------- */
   header{padding:8px 12px 4px;flex:0 0 auto}
@@ -578,8 +595,10 @@
       rgba(255,200,60,.15) 200deg, transparent 248deg,
       rgba(160,80,255,.13) 308deg, transparent 352deg);
     animation:slSweep 16s linear infinite;
+    will-change:transform;
   }
   @keyframes slSweep{to{transform:rotate(360deg)}}
+  body.sl-turbo .sl-wrap::before{animation:none;transform:rotate(28deg);opacity:.85}
   .sl-flash{
     position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;
     background:radial-gradient(circle at 50% 44%, var(--fc,#ffd98a) 0%, transparent 64%);
@@ -697,23 +716,27 @@
     animation:slBulbs 1.3s steps(1,end) infinite;
   }
   @keyframes slBulbs{
-    0%{border-color:rgba(255,217,138,.85);filter:drop-shadow(0 0 7px rgba(255,200,90,.8))}
-    50%{border-color:rgba(255,110,180,.7);filter:drop-shadow(0 0 7px rgba(255,90,170,.7))}
+    0%{border-color:rgba(255,217,138,.85)}
+    50%{border-color:rgba(255,110,180,.7)}
   }
+  body.sl-turbo .sl-reels::before{animation:none}
   .sl-reel{
     flex:1 1 0;min-width:0;height:100%;overflow:hidden;position:relative;
     border-radius:12px;border:1px solid rgba(0,0,0,.55);
     background:linear-gradient(180deg,#fff8ea,#e0d1b3);
     box-shadow:inset 0 7px 11px rgba(0,0,0,.17),inset 0 -7px 11px rgba(0,0,0,.17);
+    contain:layout paint;
   }
   .sl-reel::after{
     content:'';position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.16) 27%,transparent 40%,transparent 60%,rgba(0,0,0,.16) 73%,rgba(0,0,0,.52) 100%);
   }
   .sl-reel.stop{animation:slStop .2s ease-out}
-  @keyframes slStop{0%{filter:brightness(1.55)}100%{filter:brightness(1)}}
-  .sl-strip{will-change:transform}
-  .sl-strip.spinning{filter:blur(1.1px)}
+  @keyframes slStop{0%{opacity:.72}100%{opacity:1}}
+  .sl-strip{will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+  /* blur na mobilu zabíjí GPU – stačí lehčí opacity */
+  .sl-strip.spinning{opacity:.88}
+  body.sl-turbo .sl-strip.spinning{opacity:.94}
   /* výherní linka – počítá se jen prostřední řada */
   .sl-line{
     position:absolute;left:5px;right:5px;top:50%;height:var(--cell);
@@ -731,8 +754,10 @@
     box-shadow:inset 0 0 0 3px #ffd54a,0 0 28px rgba(255,213,74,.95);
     animation:slHit .45s ease-in-out infinite alternate;
   }
-  @keyframes slHit{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+  @keyframes slHit{from{opacity:1}to{opacity:.82}}
+  body.sl-turbo .sl-reel.hit{animation:none}
   .sl-reel.anti{animation:slAnti .3s ease-in-out infinite alternate}
+  body.sl-turbo .sl-reel.anti{animation:none;box-shadow:inset 0 0 0 3px rgba(255,60,90,.9)}
   @keyframes slAnti{
     from{box-shadow:inset 0 0 0 3px rgba(255,60,90,.55),0 0 10px rgba(255,60,90,.5)}
     to{box-shadow:inset 0 0 0 3px rgba(255,60,90,1),0 0 38px rgba(255,60,90,1)}
@@ -763,6 +788,7 @@
     from{box-shadow:0 6px 0 #7d3f0c,0 10px 24px rgba(0,0,0,.55),0 0 14px rgba(255,190,80,.3),inset 0 2px 0 rgba(255,255,255,.7)}
     to{box-shadow:0 6px 0 #7d3f0c,0 10px 24px rgba(0,0,0,.55),0 0 42px rgba(255,190,80,.9),inset 0 2px 0 rgba(255,255,255,.7)}
   }
+  body.sl-turbo .sl-spin{animation:none}
   .sl-spin:active{transform:translateY(5px);box-shadow:0 1px 0 #7d3f0c,0 4px 12px rgba(0,0,0,.5)}
   .sl-spin.off{
     animation:none;color:#a89eb4;border-color:rgba(255,255,255,.14);
@@ -800,6 +826,22 @@
     animation:slJackPulse .4s ease-in-out infinite alternate;
   }
   @keyframes slJackPulse{from{transform:scale(.92)}to{transform:scale(1.12)}}
+
+  /* mobil / touch: vypni nejdražší filtry a nekonečné animace */
+  @media (pointer:coarse), (max-width:900px){
+    .sl-wrap::before{animation:none;transform:rotate(22deg)}
+    .sl-reels::before{animation:none}
+    .sl-spin{animation:none}
+    .sl-line.win{animation:none}
+    .chip-ico,.chip-ico i{animation:none}
+    .an-hue{animation:none}
+    .win-wrap,.modal-wrap,.drawer-bg{backdrop-filter:none;-webkit-backdrop-filter:none}
+    .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sl-wrap::before,.sl-reels::before,.sl-spin,.chip-ico,.chip-ico i,
+    .an-hue,.an-flow,.an-pan,.an-breathe,.an-sheen,.an-sheen3,.an-spin .bsym,.an-pulse .bsym{animation:none!important}
+  }
   /* ---------- mapa světa (Země) ---------- */
   .zm-detail{
     flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:56px;
@@ -2430,8 +2472,21 @@ function addChips(g){
 
 /* ================= sound ================= */
 let AC = null;
+let lastTickAt = 0;
+/* slot flagy brzy – tick/loop je potřebují ještě před sekcí automatů */
+let slotBusy = false;
+let slotAuto = false;
+let slotOpenNow = false;
+const PERF_MOBILE = (typeof matchMedia === 'function') && (
+  matchMedia('(pointer:coarse)').matches || matchMedia('(max-width:900px)').matches
+);
 function tick(freq, vol){
   if(!S.sound) return;
+  /* throttle – při turbu by jinak vznikalo desítky oscillatorů/s */
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const gap = slotAuto ? 95 : (slotBusy ? 55 : 28);
+  if(now - lastTickAt < gap) return;
+  lastTickAt = now;
   try{
     AC = AC || new (window.AudioContext||window.webkitAudioContext)();
     if(AC.state === 'suspended') AC.resume();
@@ -2444,6 +2499,23 @@ function tick(freq, vol){
   }catch(e){}
 }
 function fanfare(){ [660,830,990,1240].forEach((f,i)=>setTimeout(()=>tick(f,.12), i*90)); }
+
+/* debounced save – při turbu neukládej po každém spinu */
+let saveTimer = null;
+let saveDirty = false;
+function saveSoon(ms){
+  saveDirty = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    saveTimer = null;
+    if(saveDirty){ saveDirty = false; save(false); }
+  }, ms == null ? (slotAuto ? 2500 : 400) : ms);
+}
+function flushSave(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(saveDirty){ saveDirty = false; save(false); }
+  else save(false);
+}
 
 /* ================= ukládání =================
    Tři úrovně, zkouší se v tomto pořadí:
@@ -2648,7 +2720,14 @@ function pumpWin(){
 function winBusy(){ return winActive || winLeft() > 0; }
 function bigWin(o){
   const tier = WIN_TIERS[o.tier] || WIN_TIERS.small;
-  const ms = o.ms || tier.ms;
+  /* turbo: kratší banner, výhra/loot/buff zůstanou – jen méně čekání */
+  let ms = o.ms || tier.ms;
+  if(slotAuto && !o.ms){
+    if(o.tier === 'jack') ms = Math.min(ms, 2200);
+    else if(o.tier === 'loot' || o.tier === 'mega') ms = Math.min(ms, 1600);
+    else if(o.tier === 'big' || o.tier === 'buff') ms = Math.min(ms, 1100);
+    else ms = Math.min(ms, 700);
+  }
   const set = (id, val, html)=>{
     const el = $(id);
     if(html) el.innerHTML = val || ''; else el.textContent = val || '';
@@ -2949,7 +3028,7 @@ function triggerBuff(type, ms, quiet){
     else { S.jokerCount++; toast('🃏 ŽOLÍK! Produkce ×5 na ' + Math.round(ms/1000) + ' s'); }
     megaChip(type); fanfare();
   }
-  renderHeader();
+  if(!slotOpenNow) renderHeader();
 }
 
 /* ---------- denní karta ---------- */
@@ -3272,12 +3351,20 @@ function slotEval(ks){
    žádná čísla o výhře. Jen válce, světla a rána.
    ===================================================================== */
 let slotSel   = 0;                   // index automatu = index tokenu
-let slotBusy  = false;
 let slotShow  = ['x','x','x'];
-let slotAuto  = false;               // turbo – točí samo, dokud jsou tokeny
-let slotOpenNow = false;
 let slotNavSig = '';
 let slotBtnSig = '';
+let slotSpinTimers = [];             // ať turbo / zavření umí zrušit běžící timeouty
+
+function slotClearTimers(){
+  for(const t of slotSpinTimers) clearTimeout(t);
+  slotSpinTimers = [];
+}
+function slotLater(fn, ms){
+  const id = setTimeout(fn, ms);
+  slotSpinTimers.push(id);
+  return id;
+}
 
 function slotCellHTML(sy){ return '<div class="sl-cell '+sy.cls+'">'+sy.s+'</div>'; }
 
@@ -3285,6 +3372,8 @@ function slotCellHTML(sy){ return '<div class="sl-cell '+sy.cls+'">'+sy.s+'</div
 function openSlots(){
   slotOpenNow = true;
   slotBtnSig = ''; slotNavSig = '';
+  document.body.classList.add('slots-on');
+  document.body.classList.toggle('sl-turbo', slotAuto);
   $('slotWrap').classList.add('show');
   buildSlotReels();
   renderSlotUI(true);
@@ -3294,8 +3383,13 @@ function openSlots(){
 function closeSlots(){
   slotOpenNow = false;
   slotAuto = false;
+  slotBusy = false;
+  slotClearTimers();
+  document.body.classList.remove('slots-on', 'sl-turbo');
   $('slotWrap').classList.remove('show');
-  renderAll(); save(false);
+  const fx = $('slFx'); if(fx) fx.innerHTML = '';
+  flushSave();
+  renderAll();
 }
 
 /* ---------- válce ---------- */
@@ -3381,10 +3475,15 @@ const SL_PCOL = ['#ffd54a','#ff8ac2','#8ae6ff','#ffffff','#b98cff'];
 function slotBurst(n, syms, power){
   const layer = $('slFx');
   if(!layer) return;
+  /* méně částic = méně layout/paint na mobilu a v turbu */
+  if(slotAuto) n = Math.min(n, 8);
+  else if(PERF_MOBILE) n = Math.max(3, Math.ceil(n * 0.4));
   const box = $('slReels').getBoundingClientRect();
   const wr  = $('slotWrap').getBoundingClientRect();
   const cx  = box.left - wr.left + box.width/2;
   const cy  = box.top  - wr.top  + box.height/2;
+  const frag = document.createDocumentFragment();
+  const nodes = [];
   for(let i=0;i<n;i++){
     const p = document.createElement('div');
     p.className = 'sl-p';
@@ -3392,11 +3491,16 @@ function slotBurst(n, syms, power){
     p.style.fontSize = (13 + Math.random()*24*power) + 'px';
     p.style.color = SL_PCOL[(Math.random()*SL_PCOL.length)|0];
     p.style.left = cx+'px'; p.style.top = cy+'px';
-    layer.appendChild(p);
+    frag.appendChild(p);
+    nodes.push(p);
+  }
+  layer.appendChild(frag);
+  for(let i=0;i<nodes.length;i++){
+    const p = nodes[i];
     const ang = Math.random()*Math.PI*2;
     const d   = (70 + Math.random()*230) * power;
     const dx  = Math.cos(ang)*d, dy = Math.sin(ang)*d - 70*power;
-    const dur = 750 + Math.random()*750;
+    const dur = slotAuto ? (480 + Math.random()*320) : (750 + Math.random()*750);
     try{
       p.animate([
         {transform:'translate(-50%,-50%) scale(.25) rotate(0deg)', opacity:1},
@@ -3419,6 +3523,7 @@ function slotSpin(){
   const t = TOKENS[slotSel];
   if(tokCnt(t.id) < 1){
     slotAuto = false;
+    document.body.classList.remove('sl-turbo');
     $('slSpin').classList.add('off');
     tick(200,.06);
     slotBtnSig = ''; renderSlotUI();
@@ -3428,11 +3533,14 @@ function slotSpin(){
   if(!(S.tokens[t.id] > 0)) delete S.tokens[t.id];
 
   slotBusy = true;
+  slotClearTimers();
   S.slot.spins++;
   const res = [slotRoll(), slotRoll(), slotRoll()];
+  const turbo = slotAuto;
+  document.body.classList.toggle('sl-turbo', turbo);
 
-  // napětí na třetím válci, když první dva sedí
-  const anti = res[0].k === res[1].k && res[0].k !== 'x';
+  // napětí na třetím válci, když první dva sedí (v turbu vypnuto – šetří čas i GPU)
+  const anti = !turbo && res[0].k === res[1].k && res[0].k !== 'x';
 
   for(let i=0;i<3;i++){
     const r = $('slReel'+i);
@@ -3440,10 +3548,15 @@ function slotSpin(){
   }
   slotFit();
   const cell = $('slReel0') ? $('slReel0').clientHeight / 3 : 66;
-  const N = 26;
-  const END  = (N-2) * cell;   // výsledek dosedne do prostřední řady
-  const OVER = Math.max(9, Math.round(cell * 0.085));   // přejetí za cíl
-  const DUR = [.8, 1.08, anti ? 2.4 : 1.36];
+  /* méně buněk = méně DOM při každém spinu (dřív 26+) */
+  const N = turbo ? 8 : (PERF_MOBILE ? 12 : 16);
+  const END  = (N-2) * cell;
+  const OVER = Math.max(6, Math.round(cell * (turbo ? 0.05 : 0.085)));
+  const DUR = turbo
+    ? [.22, .32, .42]
+    : (PERF_MOBILE
+        ? [.55, .78, anti ? 1.45 : .95]
+        : [.8, 1.08, anti ? 2.4 : 1.36]);
 
   for(let i=0;i<3;i++){
     const strip = $('slStrip'+i);
@@ -3451,52 +3564,57 @@ function slotSpin(){
     let cells = '';
     for(let j=0;j<N-1;j++) cells += slotCellHTML(slotRoll());
     cells += slotCellHTML(res[i]);
-    cells += slotCellHTML(slotRoll());       // spodní řada
-    cells += slotCellHTML(slotRoll());       // políčko navíc – je kam přejet
+    cells += slotCellHTML(slotRoll());
+    cells += slotCellHTML(slotRoll());
     strip.style.transition = 'none';
     strip.style.transform = 'translateY(0)';
     strip.innerHTML = cells;
     strip.classList.add('spinning');
-    void strip.offsetWidth;
+  }
+  /* jeden forced reflow pro všechny 3 válce najednou */
+  void $('slReels').offsetWidth;
+  for(let i=0;i<3;i++){
+    const strip = $('slStrip'+i);
+    if(!strip) continue;
     strip.style.transition = 'transform '+DUR[i].toFixed(2)+'s '
       + (i===2 && anti ? 'cubic-bezier(.14,.8,.16,1)' : 'cubic-bezier(.32,.8,.38,1)');
     strip.style.transform = 'translateY(-'+(END+OVER)+'px)';
-    setTimeout(()=>{
+    slotLater(()=>{
       strip.classList.remove('spinning');
       strip.style.transition = 'transform .18s cubic-bezier(.22,1.7,.5,1)';
       strip.style.transform = 'translateY(-'+END+'px)';
     }, DUR[i]*1000);
   }
 
-  // zvuk – rychlé cvakání, které se ke konci zpomaluje
-  if(S.sound){
+  // zvuk – v turbu jen dosednutí, ne cvakání celou dobu
+  if(S.sound && !turbo){
     let i = 0;
-    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > 26) clearInterval(iv); }, 78);
+    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > (PERF_MOBILE ? 14 : 26)) clearInterval(iv); }, PERF_MOBILE ? 110 : 78);
+    slotLater(()=>clearInterval(iv), DUR[2]*1000 + 50);
   }
-  // dosednutí válců
-  DUR.forEach((d,i)=>setTimeout(()=>{
+  DUR.forEach((d,i)=>slotLater(()=>{
     const r = $('slReel'+i);
-    if(r){ r.classList.remove('anti'); r.classList.add('stop'); setTimeout(()=>r.classList.remove('stop'), 320); }
+    if(r){ r.classList.remove('anti'); r.classList.add('stop'); slotLater(()=>r.classList.remove('stop'), 320); }
     tick(260 + i*60, .12);
   }, d*1000));
-  // napínák
   if(anti){
     const r2 = $('slReel2');
-    setTimeout(()=>{ if(r2) r2.classList.add('anti'); }, 1150);
+    slotLater(()=>{ if(r2) r2.classList.add('anti'); }, 1150);
     if(S.sound){
       let f = 500;
       const iv2 = setInterval(()=>{ tick(f, .09); f += 60; if(f > 1300) clearInterval(iv2); }, 90);
-      setTimeout(()=>clearInterval(iv2), 1400);
+      slotLater(()=>clearInterval(iv2), 1400);
     }
   }
 
-  setTimeout(()=>slotFinish(res), DUR[2]*1000 + 90);
+  slotLater(()=>slotFinish(res), DUR[2]*1000 + 90);
 }
 
 function slotFinish(res){
   const ks = res.map(r => r.k);
   const t  = TOKENS[slotSel];
   const ev = slotEval(ks);
+  const turbo = slotAuto;
   slotShow = ks;
   const win = ev.mult > 0 ? Math.max(1, Math.floor(ev.mult * t.cost)) : 0;
 
@@ -3510,17 +3628,17 @@ function slotFinish(res){
       if(part) r.classList.add('hit');
     }
     const ln = $('slLine'); if(ln) ln.classList.add('win');
-    setTimeout(()=>{
+    slotLater(()=>{
       for(let i=0;i<3;i++){ const r=$('slReel'+i); if(r) r.classList.remove('hit'); }
       if(ln) ln.classList.remove('win');
-    }, 2400);
+    }, turbo ? 700 : 2400);
   }
 
   /* ---- bonusy k produkci ---- */
   const bon = SLOT_BONUS[ev.kind];
   if(bon){
     triggerBuff(bon.b, bon.ms, true);
-    megaChip(bon.b);
+    if(!turbo) megaChip(bon.b);
     if(bon.b === 'eso') S.aceCount++; else S.jokerCount++;
   }
 
@@ -3531,23 +3649,32 @@ function slotFinish(res){
 
     if(ev.kind === '3I'){                       // JACKPOT
       S.slot.jack++;
-      slotFlash('#fff2c0'); slotShake(3); slotJackBanner();
-      slotBurst(70, ['∞','★','♛','♠','♥'], 1.6);
-      setTimeout(()=>slotBurst(50, ['∞','★','♛'], 1.4), 420);
-      setTimeout(()=>slotBurst(40, ['∞','★'], 1.2), 900);
-      fanfare(); megaChip('eso');
-      setTimeout(fanfare, 480); setTimeout(fanfare, 960);
+      slotFlash('#fff2c0');
+      if(!turbo) slotShake(3);
+      slotJackBanner();
+      slotBurst(turbo ? 18 : 70, ['∞','★','♛','♠','♥'], turbo ? 1.1 : 1.6);
+      if(!turbo){
+        setTimeout(()=>slotBurst(50, ['∞','★','♛'], 1.4), 420);
+        setTimeout(()=>slotBurst(40, ['∞','★'], 1.2), 900);
+      }
+      fanfare(); if(!turbo) megaChip('eso');
+      if(!turbo){ setTimeout(fanfare, 480); setTimeout(fanfare, 960); }
     } else if(ev.mult >= 100){                  // velká výhra
-      slotFlash('#ffb0e0'); slotShake(2);
-      slotBurst(34, ['♛','★','∞','♠'], 1.15);
-      setTimeout(()=>slotBurst(20, ['★','♛'], .9), 300);
-      fanfare(); megaChip('eso');
+      slotFlash('#ffb0e0');
+      if(!turbo) slotShake(2);
+      slotBurst(turbo ? 12 : 34, ['♛','★','∞','♠'], turbo ? .85 : 1.15);
+      if(!turbo) setTimeout(()=>slotBurst(20, ['★','♛'], .9), 300);
+      fanfare(); if(!turbo) megaChip('eso');
     } else if(ev.mult >= 1){                    // běžná trojice
-      slotFlash('#ffd98a'); slotShake(1);
-      slotBurst(16, ['♠','♥','♦','♣','★'], .8);
-      tick(900,.13); setTimeout(()=>tick(1180,.11), 90);
+      if(!turbo){
+        slotFlash('#ffd98a'); slotShake(1);
+        slotBurst(16, ['♠','♥','♦','♣','★'], .8);
+      } else {
+        slotBurst(5, ['♠','♥','♦','♣','★'], .55);
+      }
+      tick(900,.13); if(!turbo) setTimeout(()=>tick(1180,.11), 90);
     } else {                                    // drobnost
-      slotBurst(6, ['♠','♥','♦','♣'], .5);
+      if(!turbo) slotBurst(6, ['♠','♥','♦','♣'], .5);
       tick(760,.08);
     }
   } else {
@@ -3570,9 +3697,13 @@ function slotFinish(res){
   if(gotFelt){ S.ownedFelts.push(gotFelt); skSig = ''; }
 
   /* ---- velká notifikace: co přesně jsem vyhrál ---- */
-  const delay = ev.kind === '3I' ? 2600 : (ev.mult >= 100 ? 700 : 380);
+  const delay = turbo
+    ? (ev.kind === '3I' ? 900 : (gotDesign || gotFelt || ev.mult >= 100 || bon ? 280 : 0))
+    : (ev.kind === '3I' ? 2600 : (ev.mult >= 100 ? 700 : 380));
   const queue = [];
-  if(win > 0){
+  /* v turbu drobné výhry jen přičti na bank – jackpot/loot/buff/velká výhra zůstanou */
+  const showWinBanner = !turbo || ev.kind === '3I' || ev.mult >= 100;
+  if(win > 0 && showWinBanner){
     const badges = [];
     if(bon) badges.push((bon.b === 'eso' ? '♠ Eso ×2' : '🃏 Žolík ×5') + ' · ' + Math.round(bon.ms/1000) + ' s');
     badges.push('sázka ' + fmt(t.cost) + ' · ' + (ev.mult >= 1 ? fmtX(ev.mult) : ev.mult) + '×');
@@ -3586,7 +3717,7 @@ function slotFinish(res){
       badges: badges,
       note: 'Automat ' + t.name + ' · nejvyšší výhra ' + fmt(S.slot.best)
     });
-  } else if(bon){
+  } else if(bon && (!turbo || !win)){
     queue.push({
       tier:'buff', icon: bon.b === 'eso' ? '♠' : '🃏',
       title: bon.b === 'eso' ? 'Eso!' : 'Žolík!',
@@ -3594,6 +3725,12 @@ function slotFinish(res){
       sub: 'na ' + Math.round(bon.ms/1000) + ' sekund',
       color: bon.b === 'eso' ? '#8ae6a8' : '#ffb0e0'
     });
+  } else if(bon && turbo && win > 0 && !showWinBanner){
+    /* buff při běžné výhře v turbu – krátký toast místo fullscreenu */
+    toast((bon.b === 'eso' ? '♠ Eso ×2' : '🃏 Žolík ×5') + ' · ' + Math.round(bon.ms/1000) + ' s · +' + fmt(win));
+  } else if(turbo && win > 0 && !showWinBanner && win >= t.cost){
+    /* střední výhra v turbu – feedback bez těžkého overlay */
+    toast('+' + fmt(win) + ' · ' + ev.txt);
   }
   if(gotDesign){
     const d = dById(gotDesign);
@@ -3622,19 +3759,31 @@ function slotFinish(res){
 
   slotBusy = false;
   slotBtnSig = '';
-  renderHeader(); renderSlotUI(); checkAchs(); save(false);
+  renderSlotUI();
+  if(!turbo){ renderHeader(); checkAchs(); }
+  else if(S.slot.spins % 8 === 0) checkAchs();
+  saveSoon(turbo ? 2800 : 500);
 
-  // turbo – další zatočení až když doznějí všechna oznámení
+  // turbo – další zatočení až když doznějí důležitá oznámení
   if(slotAuto && slotOpenNow && tokCnt(TOKENS[slotSel].id) > 0){
     const tryNext = ()=>{
       if(!slotAuto || !slotOpenNow) return;
-      if(winBusy()){ setTimeout(tryNext, 180); return; }
+      if(winBusy()){ slotLater(tryNext, turbo ? 90 : 180); return; }
       if(tokCnt(TOKENS[slotSel].id) > 0) slotSpin();
-      else { slotAuto = false; slotBtnSig = ''; renderSlotUI(); }
+      else {
+        slotAuto = false;
+        document.body.classList.remove('sl-turbo');
+        slotBtnSig = ''; renderSlotUI();
+        flushSave();
+      }
     };
-    setTimeout(tryNext, queue.length ? delay + 200 : 520);
+    const wait = queue.length ? delay + (turbo ? 80 : 200) : (turbo ? 140 : 520);
+    slotLater(tryNext, wait);
   } else if(slotAuto){
-    slotAuto = false; slotBtnSig = ''; renderSlotUI();
+    slotAuto = false;
+    document.body.classList.remove('sl-turbo');
+    slotBtnSig = ''; renderSlotUI();
+    flushSave();
   }
 }
 const slotDesignCount = () => SLOT_DROPS.filter(d => S.secretOwned.indexOf(d.id) >= 0).length;
@@ -3657,9 +3806,11 @@ $('slotWrap').addEventListener('click', e=>{
   if(e.target.closest('#slSpin')){ slotSpin(); return; }
   if(e.target.closest('#slAuto')){
     slotAuto = !slotAuto;
+    document.body.classList.toggle('sl-turbo', slotAuto);
     slotBtnSig = ''; renderSlotUI();
     tick(slotAuto?880:420,.09);
     if(slotAuto && !slotBusy) slotSpin();
+    else if(!slotAuto) flushSave();
     return;
   }
   if(e.target.closest('#slBuy')){
@@ -3672,7 +3823,7 @@ $('slotWrap').addEventListener('click', e=>{
     return;
   }
 });
-setInterval(()=>{ if(slotOpenNow && !slotBusy) renderSlotUI(); }, 600);
+setInterval(()=>{ if(slotOpenNow && !slotBusy) renderSlotUI(); }, slotAuto ? 900 : 600);
 /* ---------- tabs ---------- */
 function renderTab(){
   const body = $('tabBody');
@@ -4370,6 +4521,17 @@ setInterval(()=>{
   if(gain > 0) addChips(gain);
   if(document.visibilityState === 'visible' && dt < 5)
     S.wheelMs = Math.min(WHEEL_MS, S.wheelMs + dt * 1000);
+
+  /* při otevřeném MATU: jen ekonomika + banka, žádné těžké UI pozadí */
+  if(slotOpenNow){
+    if(!slotBusy){
+      const bv = $('slBankVal');
+      if(bv) bv.textContent = fmt(S.chips);
+    }
+    if(comboCount > 0 && now - comboLast > 1200){ comboCount = 0; }
+    return;
+  }
+
   renderHeader();
 
   if(!mysteryReady && now >= nextMystery && document.visibilityState === 'visible'){
@@ -4390,6 +4552,7 @@ setInterval(()=>{
 /* automatické otáčení – vizuální + vzácné karty */
 let autoAccum = 0;
 setInterval(()=>{
+  if(document.visibilityState !== 'visible') return;
   const c = cps();
   if(c <= 0) return;
   const rate = Math.min(2.4, 0.4 + Math.log10(1 + c) * 0.35);
@@ -4398,6 +4561,12 @@ setInterval(()=>{
     autoAccum = 0;
     S.flips++;
     const rare = rollRare(true);
+    /* při MATU jen logika (buffy/počítadlo), bez DOM animací karet */
+    if(slotOpenNow){
+      if(rare === 'joker') triggerBuff('zolik', undefined, true);
+      else if(rare === 'eso') triggerBuff('eso', undefined, true);
+      return;
+    }
     if(rare === 'joker'){ showFlip(0, 'joker', true); triggerBuff('zolik'); }
     else if(rare === 'eso'){ showFlip(0, 'eso', true); triggerBuff('eso'); }
     else showFlip(c / rate, 'normal', true);
@@ -4406,13 +4575,13 @@ setInterval(()=>{
 }, 250);
 
 /* obchod – obnova dostupnosti */
-setInterval(()=>{ if(activeTab !== 'deal') renderTab(); }, 1500);
-setInterval(checkAchs, 3000);
+setInterval(()=>{ if(slotOpenNow) return; if(activeTab !== 'deal') renderTab(); }, 1500);
+setInterval(()=>{ if(!slotOpenNow) checkAchs(); }, 3000);
 
 /* autosave */
 setInterval(()=>save(false), 15000);
-window.addEventListener('pagehide', ()=>save(false));
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') save(false); });
+window.addEventListener('pagehide', ()=>flushSave());
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushSave(); });
 
 /* ================= start ================= */
 buildWheel();
