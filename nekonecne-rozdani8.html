@@ -120,8 +120,9 @@
   /* letící zlatá karta a letící tokeny z poličky –
      dráhu i rychlost počítá JS, tady je jen vzhled a houpání */
   .fly-card, .fly-tok{
-    position:absolute;top:0;left:0;z-index:8;cursor:pointer;will-change:transform;
+    position:absolute;top:0;left:0;z-index:8;cursor:pointer;
   }
+  .fly-card.fly, .fly-tok.fly{will-change:transform}
   .fly-card{width:48px;height:67px}
   .fly-tok{width:54px;height:54px}
   .fly-card .inner{
@@ -733,8 +734,7 @@
   }
   .sl-reel.stop{animation:slStop .2s ease-out}
   @keyframes slStop{0%{filter:brightness(1.55)}100%{filter:brightness(1)}}
-  .sl-strip{will-change:transform}
-  .sl-strip.spinning{filter:blur(1.1px)}
+  .sl-strip.spinning{will-change:transform;filter:blur(1.1px)}
   /* výherní linka – počítá se jen prostřední řada */
   .sl-line{
     position:absolute;left:5px;right:5px;top:50%;height:var(--cell);
@@ -909,10 +909,11 @@
     position:absolute;left:50%;top:50%;width:4.6%;height:4.6%;background:#e8d29a;
   }
   .rl-wheel{
-    position:absolute;inset:12.5%;border-radius:50%;will-change:transform;z-index:3;
+    position:absolute;inset:12.5%;border-radius:50%;z-index:3;
   }
+  .rl-wheel.spin, .rl-arm.spin{will-change:transform}
   .rl-wheel svg{display:block;width:100%;height:100%;border-radius:50%}
-  .rl-arm{position:absolute;inset:0;pointer-events:none;will-change:transform;z-index:6}
+  .rl-arm{position:absolute;inset:0;pointer-events:none;z-index:6}
   .rl-ball{
     position:absolute;left:50%;top:8.2%;width:6.8%;height:6.8%;border-radius:50%;
     transform:translate(-50%,-50%);
@@ -1322,8 +1323,8 @@
   }
   .cf-coin{
     position:relative;width:100%;height:100%;transform-style:preserve-3d;
-    will-change:transform;
   }
+  .cf-toss.go .cf-coin{will-change:transform}
   .cf-face{
     position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;
     display:flex;align-items:center;justify-content:center;
@@ -2158,6 +2159,7 @@
   body.lowfx .chip-ico,
   body.lowfx .chip-ico i,
   body.lowfx .wheel-mini.ready,
+  body.lowfx .luck-mini.ready,
   body.lowfx .fly-card .inner,
   body.lowfx .fly-tok .inner,
   body.lowfx .buff,
@@ -2182,11 +2184,13 @@
   body.lowfx .sl-reel.anti,
   body.lowfx .sl-spin,
   body.lowfx .sl-jack b,
+  body.lowfx .lk-wrap::before,
   body.lowfx .tb-rou.ready,
   body.lowfx .rl-wrap::before,
   body.lowfx .rl-spin,
   body.lowfx .rl-cell.hit,
   body.lowfx .rl-res.spin,
+  body.lowfx .rl-fin-tap,
   body.lowfx .cf-cell.hit,
   body.lowfx .cf-toss.win .cf-coin,
   body.lowfx .cf-fin-in .cf-tok,
@@ -2205,12 +2209,15 @@
   body.lowfx .win-wrap, body.lowfx .lk-wrap, body.lowfx .pick-wrap,
   body.lowfx .drawer, body.lowfx .sl-wrap, body.lowfx .rl-wrap,
   body.lowfx .cf-wrap, body.lowfx .sh-wrap, body.lowfx .gm-wrap,
-  body.lowfx .pk-wrap, body.lowfx .modal, body.lowfx .overlay{
+  body.lowfx .pk-wrap, body.lowfx .modal, body.lowfx .overlay,
+  body.lowfx .panel, body.lowfx .drawer-bg{
     backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
   body.lowfx .sl-strip.spinning{filter:none!important}
+  body.lowfx .panel{background:rgba(4,20,12,.92)}
   /* izolace přepočtu rozvržení dlouhých seznamů */
   #tabBody{contain:layout style}
+  .table-area{contain:layout style}
   /* aby se lišta vešla i na úzké displeje (⚡ + dvě herny vedle sebe) */
   @media (max-width:439px){
     .topbar{gap:6px}
@@ -3297,8 +3304,14 @@ function addChips(g){
 
 /* ================= sound ================= */
 let AC = null;
+let tickLast = 0, tickBusy = 0;
 function tick(freq, vol){
   if(!S.sound) return;
+  const now = performance.now();
+  /* úspora: max ~18 zvuků/s a max 4 současně – jinak mobilní AudioContext topí */
+  if(now - tickLast < (lowFx ? 55 : 28)) return;
+  if(tickBusy >= (lowFx ? 3 : 6)) return;
+  tickLast = now;
   try{
     AC = AC || new (window.AudioContext||window.webkitAudioContext)();
     if(AC.state === 'suspended') AC.resume();
@@ -3307,10 +3320,15 @@ function tick(freq, vol){
     g.gain.setValueAtTime(vol, AC.currentTime);
     g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + .09);
     o.connect(g); g.connect(AC.destination);
+    tickBusy++;
+    o.onended = ()=>{ tickBusy = Math.max(0, tickBusy - 1); };
     o.start(); o.stop(AC.currentTime + .1);
   }catch(e){}
 }
-function fanfare(){ [660,830,990,1240].forEach((f,i)=>setTimeout(()=>tick(f,.12), i*90)); }
+function fanfare(){
+  if(lowFx){ tick(830,.11); setTimeout(()=>tick(1240,.1), 120); return; }
+  [660,830,990,1240].forEach((f,i)=>setTimeout(()=>tick(f,.12), i*90));
+}
 
 /* ================= ukládání =================
    Tři úrovně, zkouší se v tomto pořadí:
@@ -3339,10 +3357,25 @@ const store = {
   }
 };
 
-async function save(showMsg){
+let saveTimer = null, saveRunning = false, saveAgain = false;
+async function saveFlush(showMsg){
+  if(saveRunning){ saveAgain = true; return; }
+  saveRunning = true; saveAgain = false;
   S.lastTick = Date.now();
   const ok = await store.set(SAVE_KEY, JSON.stringify(S));
+  saveRunning = false;
   if(showMsg) toast(ok ? 'Uloženo ✓' : 'Uložení nejde – použij zálohu do souboru');
+  if(saveAgain) save(false);
+}
+function save(showMsg){
+  /* okamžité uložení jen když o to hráč výslovně požádá;
+     jinak debounce 700 ms – nákupy/točení neperou localStorage pořád */
+  if(showMsg){
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    return saveFlush(true);
+  }
+  if(saveTimer) return;
+  saveTimer = setTimeout(()=>{ saveTimer = null; saveFlush(false); }, 700);
 }
 
 /* stav z JSON → do hry (včetně migrací starších verzí) */
@@ -3561,6 +3594,7 @@ function showModal(title, text){
 $('modalBtn').addEventListener('click', ()=> $('modalWrap').classList.remove('show'));
 
 function bumpChip(){
+  if(lowFx) return;   /* animace bump je v lowfx stejně vypnutá */
   const c = $('chipIco');
   c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
 }
@@ -3792,11 +3826,16 @@ function showFlip(gain, kind, isAuto){
   $('discard').innerHTML = '<div class="pile-slot"></div>' + cardFaceHTML(kind, rank, suit, isRed, 'discard-anim');
 
   if(gain > 0){
-    const f = document.createElement('div');
-    f.className = 'float-val' + (isAuto?' auto':'') + (kind==='golden'?' golden':'');
-    f.textContent = (kind==='golden'?'★ ':'')+'+' + fmt(gain);
-    document.querySelector('.felt-cards').appendChild(f);
-    setTimeout(()=>f.remove(), 1200);
+    const host = document.querySelector('.felt-cards');
+    if(host){
+      const floats = host.querySelectorAll('.float-val');
+      for(let i = 0; i < floats.length - 4; i++) floats[i].remove();
+      const f = document.createElement('div');
+      f.className = 'float-val' + (isAuto?' auto':'') + (kind==='golden'?' golden':'');
+      f.textContent = (kind==='golden'?'★ ':'')+'+' + fmt(gain);
+      host.appendChild(f);
+      setTimeout(()=>f.remove(), 1200);
+    }
   }
   if(isAuto && !lowFx){
     const d = $('deck');
@@ -4179,10 +4218,10 @@ function luckSpin(){
   luckFit();
 
   const cell = r ? r.clientHeight / 3 : 66;
-  const N = 30;
+  const N = lowFx ? 18 : 30;
   const END = (N-2) * cell;
   const OVER = Math.max(9, Math.round(cell * 0.085));
-  const DUR = 2.6;
+  const DUR = lowFx ? 2.1 : 2.6;
 
   const strip = $('lkStrip');
   if(strip){
@@ -4207,7 +4246,8 @@ function luckSpin(){
 
   if(S.sound){
     let i = 0;
-    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > 30) clearInterval(iv); }, 82);
+    const max = lowFx ? 12 : 30;
+    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > max) clearInterval(iv); }, lowFx ? 120 : 82);
   }
   setTimeout(()=>{
     if(r){ r.classList.add('stop'); setTimeout(()=>r.classList.remove('stop'), 320); }
@@ -4332,7 +4372,7 @@ $('luckMini').addEventListener('click', openLuck);
 $('lkClose').addEventListener('click', closeLuck);
 $('lkSpin').addEventListener('click', luckSpin);
 $('luckWrap').addEventListener('click', e=>{ if(e.target === $('luckWrap')) closeLuck(); });
-setInterval(()=>{ if(luckOpenNow && VIS() && !luckBusy) renderLuckUI(); }, 700);
+setInterval(()=>{ if(luckOpenNow && VIS() && !luckBusy) renderLuckUI(); }, 900);
 
 /* =====================================================================
    🎰 HRACÍ AUTOMATY (záložka „Maty“)
@@ -4535,6 +4575,7 @@ function slotBurst(n, syms, power){ fxBurst('slFx','slReels','slotWrap', n, syms
 function fxBurst(layerId, anchorId, wrapId, n, syms, power){
   const layer = $(layerId), anchor = $(anchorId), wrap = $(wrapId);
   if(!layer || !anchor || !wrap) return;
+  if(lowFx){ n = Math.min(n, 10); power = Math.min(power, 1); }
   const box = anchor.getBoundingClientRect();
   const wr  = wrap.getBoundingClientRect();
   const cx  = box.left - wr.left + box.width/2;
@@ -4594,10 +4635,12 @@ function slotSpin(){
   }
   slotFit();
   const cell = $('slReel0') ? $('slReel0').clientHeight / 3 : 66;
-  const N = 26;
+  const N = lowFx ? 16 : 26;
   const END  = (N-2) * cell;   // výsledek dosedne do prostřední řady
   const OVER = Math.max(9, Math.round(cell * 0.085));   // přejetí za cíl
-  const DUR = [.8, 1.08, anti ? 2.4 : 1.36];
+  const DUR = lowFx
+    ? [.7, .95, anti ? 2.0 : 1.2]
+    : [.8, 1.08, anti ? 2.4 : 1.36];
 
   for(let i=0;i<3;i++){
     const strip = $('slStrip'+i);
@@ -4625,7 +4668,8 @@ function slotSpin(){
   // zvuk – rychlé cvakání, které se ke konci zpomaluje
   if(S.sound){
     let i = 0;
-    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > 26) clearInterval(iv); }, 78);
+    const max = lowFx ? 10 : 26;
+    const iv = setInterval(()=>{ tick(430 + Math.random()*300, .05); if(++i > max) clearInterval(iv); }, lowFx ? 110 : 78);
   }
   // dosednutí válců
   DUR.forEach((d,i)=>setTimeout(()=>{
@@ -4636,11 +4680,13 @@ function slotSpin(){
   // napínák
   if(anti){
     const r2 = $('slReel2');
-    setTimeout(()=>{ if(r2) r2.classList.add('anti'); }, 1150);
-    if(S.sound){
+    setTimeout(()=>{ if(r2) r2.classList.add('anti'); }, lowFx ? 980 : 1150);
+    if(S.sound && !lowFx){
       let f = 500;
       const iv2 = setInterval(()=>{ tick(f, .09); f += 60; if(f > 1300) clearInterval(iv2); }, 90);
       setTimeout(()=>clearInterval(iv2), 1400);
+    } else if(S.sound){
+      tick(700,.09); setTimeout(()=>tick(1100,.1), 180);
     }
   }
 
@@ -4830,7 +4876,7 @@ $('slotWrap').addEventListener('click', e=>{
     return;
   }
 });
-setInterval(()=>{ if(slotOpenNow && !slotBusy && VIS()) renderSlotUI(); }, 600);
+setInterval(()=>{ if(slotOpenNow && !slotBusy && VIS()) renderSlotUI(); }, 900);
 
 /* =====================================================================
    ⚪ RULETA („Kulička“ – záložka vedle Matů)
@@ -5254,6 +5300,7 @@ function rouSpin(){
   rouArmDeg   -= 360 * 7;
 
   const w = $('rlWheel'), a = $('rlArm'), ball = $('rlBall');
+  w.classList.add('spin'); a.classList.add('spin');
 
   // kolo se točí jedním směrem, kulička po dráze proti němu
   w.style.transition = 'transform ' + DUR.toFixed(2) + 's cubic-bezier(.15,.62,.12,1)';
@@ -5292,11 +5339,11 @@ function rouSpin(){
 
   // zvuk kuličky – cvakání, které se postupně zpomaluje
   if(S.sound){
-    let gap = 52, elapsed = 0;
+    let gap = lowFx ? 90 : 52, elapsed = 0;
     const step = ()=>{
       if(!rouOpenNow || elapsed > DUR*1000 - 250) return;
       tick(300 + Math.random() * 260, .045);
-      elapsed += gap; gap += 5.5;
+      elapsed += gap; gap += lowFx ? 9 : 5.5;
       setTimeout(step, gap);
     };
     step();
@@ -5390,6 +5437,8 @@ function showRouFinal(num, hitIds, wonValue, stakedValue, mult){
   const inner = $('rlInner');
   inner.classList.remove('spinning');
   inner.classList.add('finished');
+  $('rlWheel').classList.remove('spin');
+  $('rlArm').classList.remove('spin');
   const mid = $('rlMid');
   if(mid.scrollTo) mid.scrollTo({top:0, behavior:'smooth'}); else mid.scrollTop = 0;
 
@@ -5730,10 +5779,18 @@ function cfTopTok(id){
   for(const t in b){ if(!top || TMAP[t].cost > top.cost) top = TMAP[t]; }
   return top;
 }
+function cfBetSig(id){
+  const b = cfBets[id];
+  return b ? Object.keys(b).sort().map(k=>k+':'+b[k]).join(',') : '';
+}
 function renderCoinBets(){
   cfCells().forEach(el=>{
-    const id = el.dataset.cfBet, b = cfBets[id];
+    const id = el.dataset.cfBet;
+    const sig = cfBetSig(id);
+    if(el.__betSig === sig) return;
+    el.__betSig = sig;
     el.querySelectorAll('.rl-bet').forEach(x=>x.remove());
+    const b = cfBets[id];
     el.classList.toggle('on', !!b);
     if(!b) return;
     let total = 0, kinds = 0;
@@ -6033,7 +6090,7 @@ $('coinWrap').addEventListener('click', e=>{
 });
 setInterval(()=>{
   if(cfOpenNow && !cfBusy && VIS()) renderCoinUI();
-}, 600);
+}, 900);
 
 /* =====================================================================
    🥤 JANEK RUBEŠ SIMULÁTOR – tři kalíšky
@@ -6173,9 +6230,17 @@ function shTopTok(id){
   for(const t in b){ if(!top || TMAP[t].cost > top.cost) top = TMAP[t]; }
   return top;
 }
+function shBetSig(id){
+  const b = shBets[id];
+  return b ? Object.keys(b).sort().map(k=>k+':'+b[k]).join(',') : '';
+}
 function renderShellBets(){
   shSlots().forEach(el=>{
-    const id = el.dataset.shBet, b = shBets[id];
+    const id = el.dataset.shBet;
+    const sig = shBetSig(id);
+    if(el.__betSig === sig) return;
+    el.__betSig = sig;
+    const b = shBets[id];
     const pad = el.querySelector('.sh-pad');
     el.classList.toggle('on', !!b);
     if(!b){ pad.innerHTML = ''; return; }
@@ -6572,7 +6637,7 @@ window.addEventListener('resize', ()=>{
 
 setInterval(()=>{
   if(shOpenNow && !shBusy && VIS()) renderShellUI();
-}, 600);
+}, 900);
 
 
 /* =====================================================================
@@ -7190,7 +7255,7 @@ $('rouWrap').addEventListener('click', e=>{
 });
 setInterval(()=>{
   if(rouOpenNow && !rouBusy && VIS()){ renderRouUI(); renderRouEx(false); }
-}, 600);
+}, 900);
 
 /* ---------- tabs ---------- */
 /* Podpis stavu záložky – když se nezmění, nemá smysl přestavovat celý seznam.
@@ -7434,7 +7499,7 @@ function checkAchs(){
 
 function renderAll(){ renderHeader(); renderPills(); renderTab(); }
 /* obnova vedlejší nabídky, dokud je otevřená */
-setInterval(()=>{ if(drawerOpen && VIS()) refreshTokens(); }, 700);
+setInterval(()=>{ if(drawerOpen && VIS()) refreshTokens(); }, 1000);
 
 /* ================= interactions ================= */
 document.querySelectorAll('.tab').forEach(t=>{
@@ -7613,10 +7678,10 @@ function spawnFly(){
   flyActive = true;
   const f = document.createElement('div');
   if(tok){
-    f.className = 'fly-tok';
+    f.className = 'fly-tok fly';
     f.innerHTML = '<div class="inner">' + tokHTML(tok, true) + '</div>';
   }else{
-    f.className = 'fly-card';
+    f.className = 'fly-card fly';
     f.innerHTML = '<div class="inner">★</div>';
   }
   area.appendChild(f);
@@ -7663,32 +7728,40 @@ function spawnFly(){
 
 /* ================= loop ================= */
 let last = Date.now();
+let uiAcc = 0;
 setInterval(()=>{
   const now = Date.now();
   const dt = (now - last) / 1000; last = now;
   const gain = cps() * dt;
   if(gain > 0) addChips(gain);
   const vis = VIS();
-  if(vis && dt < 5)
+  if(vis && dt < 5){
     S.wheelMs = Math.min(WHEEL_MS, S.wheelMs + dt * 1000);
-  if(vis && dt < 5)
     S.luck.ms = Math.min(LUCK_MS, S.luck.ms + dt * 1000);
+  }
   if(!vis) return;               // na pozadí se nic nepřekresluje
-  renderHeader();
 
-  if(!mysteryReady && now >= nextMystery && document.visibilityState === 'visible'){
+  /* ekonomika běží každých 250 ms, DOM hlavičky stačí ~2× za sekundu */
+  uiAcc += 250;
+  if(uiAcc >= 500){
+    uiAcc = 0;
+    renderHeader();
+    renderPills();
+  }
+
+  if(!mysteryReady && now >= nextMystery){
     mysteryReady = true;
     nextMystery = now + (5 + Math.random()*5) * 60000;
     tick(780,.1);
+    renderPills();
   }
   // kombo vyprchá
   if(comboCount > 0 && now - comboLast > 1200){ comboCount = 0; updateCombo(); }
   // letící zlatá karta
-  if(now >= nextFly && !flyActive && document.visibilityState === 'visible' && S.totalAllTime >= 5000){
+  if(now >= nextFly && !flyActive && S.totalAllTime >= 5000){
     nextFly = now + (3 + Math.random()*5) * 60000;
     spawnFly();
   }
-  renderPills();
 }, 250);
 
 /* automatické otáčení – vizuální + vzácné karty */
@@ -7716,24 +7789,31 @@ setInterval(()=>{
   }
 }, 250);
 
-/* obchod – obnova dostupnosti */
-setInterval(()=>{ if(activeTab !== 'deal') renderTabIfChanged(); }, 1500);
-setInterval(()=>{ if(VIS()) checkAchs(); }, 3000);
+/* obchod – obnova dostupnosti (jen když je hráč na záložce, která se mění cenami) */
+setInterval(()=>{
+  if(!VIS()) return;
+  if(activeTab === 'helpers' || activeTab === 'upgrades') renderTabIfChanged();
+}, 1500);
+setInterval(()=>{ if(VIS()) checkAchs(); }, 4000);
 
 /* autosave */
-setInterval(()=>save(false), 15000);
+setInterval(()=>save(false), 20000);
+function saveNow(){
+  if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+  return saveFlush(false);
+}
 window.addEventListener('pagehide', ()=>{
   if(rouOpenNow && !rouBusy) rouReturnBets(true);
   if(cfOpenNow && !cfBusy){ cfReturnBets(true); renderCoinBets(); }
   if(shOpenNow && !shBusy){ shReturnBets(true); renderShellBets(); }
-  save(false);
+  saveNow();
 });
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState==='hidden'){
     if(rouOpenNow && !rouBusy) rouReturnBets(true);
     if(cfOpenNow && !cfBusy){ cfReturnBets(true); renderCoinBets(); }
     if(shOpenNow && !shBusy){ shReturnBets(true); renderShellBets(); }
-    save(false);
+    saveNow();
   }
 });
 
