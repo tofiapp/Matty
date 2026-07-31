@@ -3345,7 +3345,6 @@ const ACHS = [
   {id:'e1m',     name:'Milionář',       desc:'1 mil žetonů celkem',     t:s=>s.totalAllTime>=1e6},
   {id:'e1b',     name:'Miliardář',      desc:'1 mld žetonů celkem',     t:s=>s.totalAllTime>=1e9},
   {id:'e1t',     name:'Bilionář',       desc:'1 bil žetonů celkem',     t:s=>s.totalAllTime>=1e12},
-  {id:'prest1',  name:'Nová hra',       desc:'Proveď nové rozdání',     t:s=>s.prestiges>=1},
   {id:'daily1',  name:'Ranní rituál',   desc:'Vyzvedni denní kartu',    t:s=>s.dailyCount>=1},
   {id:'myst3',   name:'Zvědavec',       desc:'Otoč 3 tajemné karty',    t:s=>s.mysteryCount>=3},
   {id:'wheel1',  name:'Točím, točíš…',  desc:'Roztoč kolo štěstí',      t:s=>s.wheelSpins>=1},
@@ -3488,7 +3487,6 @@ function tokZaplat(cena){
 }
 
 const SAVE_KEY = 'nekonecne-rozdani-save';
-const PRESTIGE_MIN = 1e8;
 const BUFF_MS = 60000;
 const RARE_CD_MS = 120000; // po vzácné kartě 2 min klid
 const WHEEL_MS = 600000;   // kolo štěstí se nabije za 10 minut hraní
@@ -3612,7 +3610,6 @@ const baseCps = () => cps() / buffMult();
 const tapValue = () => (valMult() + cps() * 0.01 * uLevel('hand')) * buffMult();
 const goldChance = () => 0.02 + uLevel('gold') * 0.01;
 const luckMult = () => 1 + uLevel('luck') * 0.1;
-const acesOnReset = () => Math.floor(Math.cbrt(S.totalEarned / PRESTIGE_MIN));
 const todayStr = () => new Date().toISOString().slice(0,10);
 
 /* jediná cesta, kudy přibývají žetony – plní i kolo štěstí */
@@ -8106,10 +8103,9 @@ function tabSignature(){
   }
   if(activeTab === 'upgrades')
     return 'u|' + UPGRADES.map(u => uLevel(u.id) + (S.chips >= uCost(u) ? '+' : '-')).join(',');
-  const g = acesOnReset();
-  const req = Math.pow(Math.max(g, S.aces) + 1, 3) * PRESTIGE_MIN;
-  return 'p|' + S.aces + '|' + g + '|' + S.ach.length + '|' + tokTotal() + '|'
-    + Math.round(Math.min(100, 100 * S.totalEarned / req) * 2);
+  return 'p|' + S.aces + '|' + S.ach.length + '|' + tokTotal() + '|'
+    + Math.round(S.totalEarned) + '|' + S.flips + '|' + S.aceCount + '|' + S.jokerCount
+    + '|' + S.wheelSpins + '|' + ((S.rou||{}).spins||0) + '|' + S.bestCombo + '|' + S.flyCount;
 }
 function renderTabIfChanged(){
   if(!VIS()) return;
@@ -8265,17 +8261,8 @@ function renderSkins(body){
 }
 
 function renderPrestige(body){
-  const gain = acesOnReset();
-  const canDo = gain > S.aces;
-  const nextReq = Math.pow(Math.max(gain, S.aces)+1, 3) * PRESTIGE_MIN;
-  const prog = Math.min(100, 100 * S.totalEarned / nextReq);
   let html = '<div class="prestige-box">'
-    +'<h3 style="margin-top:0">♠ Nové rozdání</h3>'
-    +'<p>Reset za trvalý bonus: každé <b>eso v rukávu</b> = +10 % ke všemu, navždy. Designy, tajné designy, tokeny i úspěchy zůstávají.</p>'
-    +'<p style="margin-bottom:4px">Esa po rozdání: <b style="color:var(--gold)">'+gain+'</b> (nyní '+S.aces+')</p>'
-    +'<div class="bar"><i style="width:'+prog+'%"></i></div>'
-    +'<button class="btn" id="prestigeBtn" '+(canDo?'':'disabled')+'>Rozdat znovu</button>'
-    +'<h3>♛ Kasička žetonů</h3>'
+    +'<h3 style="margin-top:0">♛ Kasička žetonů</h3>'
     + rackHTML(false)
     +'<button class="btn small" id="tokBtn">Otevřít kasičku</button>'
     +'<h3>★ Úspěchy <span style="font-size:12px;color:var(--ivory-dim)">('+S.ach.length+'/'+ACHS.length+' · +'+(S.ach.length*2)+' % produkce)</span></h3>'
@@ -8299,25 +8286,12 @@ function renderPrestige(body){
     +'<p style="font-size:11px;margin-top:6px;opacity:.75">Postup se ukládá sám každých 15 s. Zálohou do souboru ho přeneseš na jiné zařízení nebo do jiné verze hry.</p>'
     +'</div>';
   body.innerHTML = html;
-  const pb = $('prestigeBtn');
-  if(pb) pb.addEventListener('click', doPrestige);
   const tb = $('tokBtn');
   if(tb) tb.addEventListener('click', openDrawer);
   $('saveNowBtn').addEventListener('click', ()=>save(true));
   $('backupBtn').addEventListener('click', backupToFile);
   $('restoreBtn').addEventListener('click', restoreFromFile);
   $('wipeBtn').addEventListener('click', wipe);
-}
-
-function doPrestige(){
-  const gain = acesOnReset();
-  if(gain <= S.aces) return;
-  S.aces = gain; S.prestiges++;
-  S.chips = 0; S.totalEarned = 0;
-  S.buildings = {}; S.upgrades = {};
-  S.buffs = {eso:0, zolik:0, zelezo:0};
-  fanfare(); toast('♠ Nové rozdání! Esa: ' + S.aces);
-  renderAll(); checkAchs(); save(false);
 }
 async function wipe(){
   if(!confirm('Opravdu smazat úplně všechno? Tohle nejde vrátit.')) return;
