@@ -1836,6 +1836,190 @@
     animation:cfGlow 1.2s ease-in-out infinite alternate;
   }
 
+  /* ================= 🔨 Bouchnu Maxgreena – klasický krtko ================= */
+  .bx-wrap{
+    position:fixed;inset:0;z-index:58;display:none;overflow:hidden;
+    contain:strict;content-visibility:auto;
+    background:
+      radial-gradient(ellipse at 50% 18%, #2a7a48 0%, transparent 42%),
+      radial-gradient(ellipse at 50% 70%, #143822 0%, #0a1f14 55%, #040d08 100%);
+  }
+  .bx-wrap.show{display:block;content-visibility:visible}
+  .bx-flash{
+    position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;
+    background:radial-gradient(circle at 50% 46%, var(--fc,#9dffc0) 0%, transparent 64%);
+  }
+  .bx-flash.go{animation:slFlash .45s ease-out}
+  .bx-inner{
+    position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top);contain:layout style;
+  }
+  .bx-inner .sl-bank{color:#c8ffe0;text-shadow:0 0 12px rgba(80,220,140,.35)}
+  .bx-inner .rl-exbtn{border-color:rgba(120,230,170,.5);color:#c8ffe0}
+  .bx-inner .rl-tray{
+    border-top:1px solid rgba(120,230,170,.2);
+    background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.3));
+  }
+  .bx-inner .rl-chip small{color:rgba(210,255,230,.55)}
+  .bx-inner .cf-tot{border-color:rgba(120,230,170,.42)}
+  .bx-inner .cf-tot b{color:#d4ffe8}
+  .bx-inner .rl-spin{color:#0d2a18;background:#3ecf7a;border-color:#b8ffd4}
+  .bx-inner .rl-spin.off{color:#8aa896;background:#24382c;border-color:rgba(255,255,255,.14)}
+  .bx-mid{
+    flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;padding:0 9px 10px;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+  }
+  .bx-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:18px}
+  .bx-hist i{
+    padding:2px 7px;border-radius:10px;font-style:normal;
+    font-family:var(--fun);font-size:9.5px;font-weight:800;color:#12301c;
+    background:linear-gradient(180deg,#c8ffd8,#5ecf8a);
+  }
+  .bx-hist i.zero{background:linear-gradient(180deg,#5a6a60,#2e3832);color:rgba(255,255,255,.5)}
+  .bx-hist i.big{background:linear-gradient(180deg,#fff0b8,#f0b537);color:#4a2c00}
+  .bx-hist i.neg{background:linear-gradient(180deg,#ff9a9a,#c43a3a);color:#3a0a0a}
+
+  .bx-score{
+    text-align:center;min-height:42px;
+    font-family:var(--fun);font-weight:900;letter-spacing:.02em;
+    color:#e8fff2;text-shadow:0 2px 10px rgba(0,0,0,.55);
+  }
+  .bx-score .bx-sc-val{
+    font-size:clamp(22px,7vw,34px);line-height:1.05;
+  }
+  .bx-score .bx-sc-val.neg{color:#ff9a9a}
+  .bx-score .bx-sc-val.pos{color:#9dffc0}
+  .bx-score small{
+    display:block;margin-top:2px;font-size:11px;font-weight:700;
+    color:rgba(200,255,220,.65);letter-spacing:.06em;
+  }
+  .bx-timer{
+    height:6px;border-radius:99px;overflow:hidden;max-width:430px;width:100%;margin:0 auto;
+    background:rgba(0,0,0,.35);border:1px solid rgba(120,230,170,.25);
+  }
+  .bx-timer i{
+    display:block;height:100%;width:100%;transform-origin:left center;
+    background:linear-gradient(90deg,#6fe0a0,#e8ff6a);border-radius:99px;
+    transform:scaleX(1);
+  }
+  .bx-timer.run i{transition:transform linear}
+
+  .bx-board{
+    width:100%;max-width:390px;margin:0 auto;position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;
+    padding:14px 10px 8px;border-radius:18px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(90,200,120,.18), transparent 55%),
+      linear-gradient(180deg,rgba(20,70,40,.55),rgba(8,30,18,.7));
+    border:1px solid rgba(120,230,170,.22);
+    box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+    contain:layout style;
+  }
+  .bx-hole{
+    position:relative;aspect-ratio:1;cursor:pointer;
+    display:flex;align-items:flex-end;justify-content:center;
+    -webkit-tap-highlight-color:transparent;user-select:none;
+  }
+  .bx-pit{
+    position:absolute;left:12%;right:12%;bottom:6%;height:38%;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 35%, #1a120c 0%, #0a0705 70%, #000 100%);
+    box-shadow:
+      inset 0 6px 10px rgba(0,0,0,.75),
+      0 0 0 2px rgba(60,40,20,.55),
+      0 3px 0 rgba(90,160,90,.25);
+  }
+  .bx-mole{
+    position:absolute;left:50%;bottom:22%;width:72%;aspect-ratio:1;
+    margin-left:-36%;transform:translateY(110%) scale(.85);
+    opacity:0;pointer-events:none;z-index:2;
+    transition:transform .16s cubic-bezier(.2,1.4,.4,1), opacity .12s ease;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));
+  }
+  .bx-mole.up{
+    transform:translateY(0) scale(1);opacity:1;pointer-events:auto;
+  }
+  .bx-mole.hit{
+    transform:translateY(20%) scale(.7) rotate(-18deg);opacity:0;
+    transition:transform .18s ease-in, opacity .18s ease-in;
+  }
+  .bx-mole .bx-face{
+    width:100%;height:100%;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:2px solid rgba(255,255,255,.35);
+    background:
+      radial-gradient(66% 54% at 31% 15%, rgba(255,255,255,.45) 0%, transparent 70%),
+      radial-gradient(circle at 50% 55%, var(--c2) 0 38%, var(--c1) 62%, var(--c1) 100%);
+    box-shadow:inset 0 -4px 8px rgba(0,0,0,.35), inset 0 3px 5px rgba(255,255,255,.35);
+  }
+  .bx-mole .bx-face b{
+    font-family:var(--fun);font-weight:900;font-size:clamp(13px,4.2vw,18px);
+    color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.7);
+  }
+  .bx-mole .bx-face small{
+    font-size:clamp(8px,2.4vw,10px);font-weight:800;margin-top:1px;
+    color:rgba(255,255,255,.75);line-height:1;
+  }
+  .bx-mole.plus{--c1:#1f8f52;--c2:#8dffb8}
+  .bx-mole.plus .bx-face{border-color:rgba(180,255,210,.65)}
+  .bx-mole.minus{--c1:#a02828;--c2:#ff9a9a}
+  .bx-mole.minus .bx-face{border-color:rgba(255,170,170,.65)}
+  .bx-mole.bonus{--c1:#c49220;--c2:#ffe29a}
+  .bx-mole.bonus .bx-face{border-color:rgba(255,230,160,.75)}
+  .bx-mole.jack{--c1:#c43a7a;--c2:#ffc0e0}
+  .bx-mole.jack .bx-face{
+    border-color:#ffd0ea;
+    animation:bxJack .5s ease-in-out infinite alternate;
+  }
+  @keyframes bxJack{
+    from{filter:brightness(1)}
+    to{filter:brightness(1.25)}
+  }
+  .bx-pop{
+    position:absolute;left:50%;top:18%;z-index:3;pointer-events:none;
+    font-family:var(--fun);font-weight:900;font-size:clamp(14px,4vw,18px);
+    transform:translate(-50%,0);opacity:0;
+  }
+  .bx-pop.go{animation:bxPop .55s ease-out forwards}
+  .bx-pop.good{color:#9dffc0;text-shadow:0 0 10px rgba(80,220,140,.7)}
+  .bx-pop.bad{color:#ff9a9a;text-shadow:0 0 10px rgba(220,60,60,.7)}
+  .bx-pop.gold{color:#ffe29a;text-shadow:0 0 10px rgba(255,200,80,.7)}
+  @keyframes bxPop{
+    0%{opacity:1;transform:translate(-50%,0) scale(.8)}
+    70%{opacity:1;transform:translate(-50%,-28px) scale(1.1)}
+    100%{opacity:0;transform:translate(-50%,-44px) scale(1)}
+  }
+  .bx-legend{
+    display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+    font-family:var(--fun);font-size:10px;font-weight:700;color:rgba(210,255,230,.7);
+  }
+  .bx-legend span{
+    padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(0,0,0,.25);
+  }
+  .bx-legend .lg-p{color:#9dffc0;border-color:rgba(120,230,170,.35)}
+  .bx-legend .lg-m{color:#ff9a9a;border-color:rgba(255,120,120,.35)}
+  .bx-legend .lg-b{color:#ffe29a;border-color:rgba(255,210,100,.35)}
+
+  .bx-inner.busy .rl-tray,
+  .bx-inner.busy .rl-bottom{pointer-events:none;opacity:.45}
+
+  .bx-final{background:radial-gradient(ellipse at 50% 42%, rgba(24,80,48,.95), rgba(4,14,8,.97) 72%)}
+  .bx-fin-ico{
+    width:min(40vw,166px);height:min(40vw,166px);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--fun);font-size:min(12vw,48px);font-weight:900;color:#0d2a18;
+    background:radial-gradient(circle at 33% 25%, #f0fff6 0%, #8dffb8 32%, #2db86a 70%, #0d4a28 100%);
+    box-shadow:0 10px 24px rgba(0,0,0,.5), inset 0 -10px 18px rgba(0,0,0,.35), inset 0 8px 12px rgba(255,255,255,.4);
+    animation:cfGlow 1.2s ease-in-out infinite alternate;
+  }
+  .bx-fin-ico.lose{
+    background:radial-gradient(circle at 33% 25%, #9aa0b4 0%, #4d5266 34%, #232739 72%, #0b0d16 100%);
+    color:#c8ccd8;animation:none;
+  }
+
   /* jediné tlačítko v hlavičce – rozcestník na obě hry */
   .tb-gamble{
     background:linear-gradient(160deg,#ffe6a3 0%,#eda93a 47%,#7fe0b0 53%,#1f9d5f 100%);
@@ -1909,6 +2093,12 @@
   }
   .gm-opt.gm-shell .gt b{color:#ffd8c8}
   .gm-opt.gm-shell .ga{color:#ff9f80}
+  .gm-opt.gm-bx{
+    background:linear-gradient(135deg,rgba(70,210,120,.24),rgba(20,90,50,.08));
+    border-color:rgba(120,240,170,.5);
+  }
+  .gm-opt.gm-bx .gt b{color:#c8ffe0}
+  .gm-opt.gm-bx .ga{color:#7ce6ad}
 
   .buy-row{display:flex;gap:6px;margin-bottom:9px}
   .buy-row span{font-size:12px;color:var(--ivory-dim);align-self:center;margin-right:2px}
@@ -2201,6 +2391,10 @@
   body.lowfx .pk-slot.catch,
   body.lowfx .pk-flash.go,
   body.lowfx .pk-fin-ico,
+  body.lowfx .bx-flash.go,
+  body.lowfx .bx-fin-ico,
+  body.lowfx .bx-mole.jack .bx-face,
+  body.lowfx .bx-pop.go,
   body.lowfx .tok.shine::after{
     animation:none!important;
   }
@@ -2209,7 +2403,7 @@
   body.lowfx .win-wrap, body.lowfx .lk-wrap, body.lowfx .pick-wrap,
   body.lowfx .drawer, body.lowfx .sl-wrap, body.lowfx .rl-wrap,
   body.lowfx .cf-wrap, body.lowfx .sh-wrap, body.lowfx .gm-wrap,
-  body.lowfx .pk-wrap, body.lowfx .modal, body.lowfx .overlay,
+  body.lowfx .pk-wrap, body.lowfx .bx-wrap, body.lowfx .modal, body.lowfx .overlay,
   body.lowfx .panel, body.lowfx .drawer-bg{
     backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
@@ -2529,6 +2723,46 @@
   <div class="sl-fx" id="pkFx"></div>
 </div>
 
+<div class="bx-wrap" id="bxWrap">
+  <div class="bx-flash" id="bxFlash"></div>
+  <div class="bx-inner" id="bxInner">
+    <div class="sl-top">
+      <div class="sl-close" id="bxClose">✕</div>
+      <div class="sl-bank" id="bxBank"><span class="bi">♠</span><span id="bxBankVal">0</span></div>
+      <div class="rl-exbtn" id="bxExBtn"><i>⇄</i><small>SMĚNÁRNA</small></div>
+    </div>
+    <div class="bx-mid" id="bxMid">
+      <div class="bx-hist" id="bxHist"></div>
+      <div class="bx-score" id="bxScore">
+        <div class="bx-sc-val" id="bxScVal">0</div>
+        <small id="bxScSub">vyber žeton a bouchni Maxgreena</small>
+      </div>
+      <div class="bx-timer" id="bxTimer"><i id="bxTimerBar"></i></div>
+      <div class="bx-board" id="bxBoard"></div>
+      <div class="bx-legend" id="bxLegend">
+        <span class="lg-p">+ násobek</span>
+        <span class="lg-m">− vyhni se</span>
+        <span class="lg-b">bonus žetony</span>
+      </div>
+      <div class="cf-betrow" id="bxBetRow"></div>
+    </div>
+    <div class="rl-tray" id="bxNav"></div>
+    <div class="rl-bottom">
+      <div class="sl-side" id="bxBuy"><span class="sv">♛</span>+1</div>
+      <div class="rl-spin" id="bxGoBtn"></div>
+      <div class="sl-side" id="bxInfo"><span class="sv">⁉</span>INFO</div>
+    </div>
+  </div>
+  <div class="cf-final bx-final" id="bxFinal">
+    <div class="cf-fin-in">
+      <div class="bx-fin-ico" id="bxFinIco"></div>
+      <div class="cf-fin-val" id="bxFinVal"></div>
+      <div class="cf-fin-bd" id="bxFinBd"></div>
+    </div>
+  </div>
+  <div class="sl-fx" id="bxFx"></div>
+</div>
+
 <div class="gm-wrap" id="gambleWrap">
   <div class="gm-box" id="gambleBox">
     <div class="gm-head">
@@ -2559,6 +2793,11 @@
       <div class="gm-opt gm-pk" data-gm="pk">
         <span class="gi">🪙</span>
         <span class="gt"><b>SVARTA JE TI NĚCO</b></span>
+        <span class="ga">›</span>
+      </div>
+      <div class="gm-opt gm-bx" data-gm="bx">
+        <span class="gi">🔨</span>
+        <span class="gt"><b>BOUCHNU MAXGREENA</b></span>
         <span class="ga">›</span>
       </div>
     </div>
@@ -3202,6 +3441,7 @@ function freshState(){
     coin:{flips:0, best:0, mil:0, bank:0, hist:[]},
     shell:{games:0, best:0, wins:0, hist:[]},
     pk:{drops:0, best:0, wins:0, hist:[]},
+    bx:{games:0, best:0, wins:0, hits:0, hist:[]},
     bestCombo:0, flyCount:0,
     ach:[],
   };
@@ -3402,6 +3642,9 @@ function applyState(d){
   S.pk = Object.assign({drops:0, best:0, wins:0, hist:[]}, d.pk||{});
   if(!Array.isArray(S.pk.hist)) S.pk.hist = [];
   S.pk.hist = S.pk.hist.filter(x => typeof x === 'number' && x >= 0).slice(0, 7);
+  S.bx = Object.assign({games:0, best:0, wins:0, hits:0, hist:[]}, d.bx||{});
+  if(!Array.isArray(S.bx.hist)) S.bx.hist = [];
+  S.bx.hist = S.bx.hist.filter(x => typeof x === 'number').slice(0, 7);
   if(!Array.isArray(S.secretOwned)) S.secretOwned = [];
   // migrace starých id (s01..s20) na nová
   S.secretOwned = S.secretOwned.map(x => DMAP[x] ? DMAP[x].id : x)
@@ -5531,6 +5774,7 @@ function closeRouEx(){
   else if(rouExBack === 'coin'){ cfNavSig = ''; cfRowSig = ''; renderCoinUI(true); }
   else if(rouExBack === 'shell'){ shNavSig = ''; shRowSig = ''; renderShellUI(true); }
   else if(rouExBack === 'pk'){ pkNavSig = ''; pkRowSig = ''; renderPkUI(true); }
+  else if(rouExBack === 'bx'){ bxNavSig = ''; bxRowSig = ''; renderBxUI(true); }
   else renderAll();
   renderHeader(); refreshTokens(); save(false);
 }
@@ -7184,6 +7428,478 @@ setInterval(()=>{
 }, 900);
 
 /* =====================================================================
+   🔨 BOUCHNU MAXGREENA – klasický krtko se žetony
+   Vsaď žeton, z děr vykukují kladné / záporné násobky a bonusové částky.
+   Bouchej zelené a zlaté, rudým se vyhni. RTP sedí ke Svartě (~55–65 %).
+===================================================================== */
+const BX_HOLES = 9;
+/* Pásma podle žetonu – průměrné RTP ~51–57 % (jako Svarta), strop drží skill farm. */
+const BX_BANDS = [
+  { name:'klidná',
+    plus:[.25,.3,.4,.5,.6,.8,1],
+    minus:[-.6,-.8,-1,-1.3],
+    bonus:[.12,.2,.3,.45],
+    jack:[2,2.5], jp:.025,
+    wPlus:.48, wMinus:.34, wBonus:.18,
+    upMs:920, gap:[700,1050], roundMs:9000, maxUp:2, cap:2.2 },
+  { name:'ostrá',
+    plus:[.3,.4,.5,.6,.8,1.1,1.5],
+    minus:[-.9,-1.2,-1.5,-2],
+    bonus:[.12,.22,.35,.55],
+    jack:[2.2,3], jp:.028,
+    wPlus:.43, wMinus:.40, wBonus:.17,
+    upMs:760, gap:[620,960], roundMs:9000, maxUp:2, cap:2.4 },
+  { name:'divoká',
+    plus:[.35,.45,.6,.8,1.1,1.5,2],
+    minus:[-1.2,-1.6,-2,-2.5,-3],
+    bonus:[.15,.28,.5,.8],
+    jack:[3.5,5], jp:.03,
+    wPlus:.40, wMinus:.43, wBonus:.17,
+    upMs:600, gap:[520,820], roundMs:10000, maxUp:3, cap:2.8 },
+];
+const bxBandOf = i => i <= 3 ? 0 : (i <= 8 ? 1 : 2);
+const bxPick = arr => arr[(Math.random() * arr.length) | 0];
+const bxGap = band => band.gap[0] + Math.random() * (band.gap[1] - band.gap[0]);
+
+let bxSel = 0;
+let bxBusy = false, bxOpenNow = false, bxFinalOpen = false;
+let bxNavSig = '', bxRowSig = '', bxHistSig = '';
+let bxTimers = [];
+let bxScore = 0;          // běžící výhra v žetonech (může jít do minusu)
+let bxHits = 0;
+let bxStake = 0;
+let bxRoundT0 = 0;
+let bxRoundMs = 0;
+let bxMoles = [];         // {up, kind, val, hit, hideT}
+let bxBoardReady = false;
+
+function bxTimer(fn, ms){ bxTimers.push(setTimeout(()=>{ if(bxOpenNow) fn(); }, ms)); }
+function bxClearTimers(){ bxTimers.forEach(clearTimeout); bxTimers = []; }
+
+function openBouch(){
+  bxOpenNow = true; bxFinalOpen = false; rouExOpen = false; bxBusy = false;
+  bxNavSig = ''; bxRowSig = ''; bxHistSig = '';
+  bxScore = 0; bxHits = 0; bxStake = 0;
+  $('bxInner').classList.remove('busy');
+  $('bxFinal').classList.remove('show');
+  $('rlExWrap').classList.remove('show');
+  $('bxWrap').classList.add('show');
+  bxBuildBoard();
+  bxPaintScore(false);
+  renderBxUI(true); renderBxHist();
+  tick(520,.07);
+}
+function closeBouch(){
+  bxOpenNow = false; bxFinalOpen = false; rouExOpen = false;
+  bxClearTimers();
+  bxBusy = false;
+  bxHideAll(true);
+  $('bxInner').classList.remove('busy');
+  $('bxFinal').classList.remove('show');
+  $('rlExWrap').classList.remove('show');
+  $('bxWrap').classList.remove('show');
+  const bar = $('bxTimerBar');
+  if(bar){ bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; }
+  renderAll(); save(false);
+}
+
+function bxBuildBoard(){
+  if(bxBoardReady && $('bxBoard').children.length === BX_HOLES){
+    bxMoles = Array.from({length:BX_HOLES}, ()=>({up:false, kind:null, val:0, hit:false, hideT:0}));
+    bxHideAll(true);
+    return;
+  }
+  $('bxBoard').innerHTML = Array.from({length:BX_HOLES}, (_,i)=>
+    '<div class="bx-hole" data-bx-hole="' + i + '">'
+    + '<div class="bx-mole" id="bxMole' + i + '"><div class="bx-face"><b></b><small></small></div></div>'
+    + '<div class="bx-pop" id="bxPop' + i + '"></div>'
+    + '<div class="bx-pit"></div>'
+    + '</div>').join('');
+  bxBoardReady = true;
+  bxMoles = Array.from({length:BX_HOLES}, ()=>({up:false, kind:null, val:0, hit:false, hideT:0}));
+}
+
+function bxHideAll(instant){
+  for(let i = 0; i < BX_HOLES; i++){
+    const m = bxMoles[i];
+    if(!m) continue;
+    m.up = false; m.hit = false; m.kind = null; m.val = 0; m.hideT = 0;
+    const el = $('bxMole' + i);
+    if(!el) continue;
+    if(instant) el.classList.remove('up','hit','plus','minus','bonus','jack');
+    else {
+      el.classList.remove('up');
+      el.classList.add('hit');
+      bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 200);
+    }
+  }
+}
+
+function bxRollMole(band){
+  const r = Math.random();
+  if(r < band.wPlus){
+    if(Math.random() < band.jp){
+      const v = bxPick(band.jack);
+      return {kind:'jack', val:v};
+    }
+    return {kind:'plus', val:bxPick(band.plus)};
+  }
+  if(r < band.wPlus + band.wMinus) return {kind:'minus', val:bxPick(band.minus)};
+  return {kind:'bonus', val:bxPick(band.bonus)};
+}
+
+function bxFmtMole(kind, val, stake){
+  if(kind === 'bonus') return {big:'♠', small:fmt(Math.round(val * stake))};
+  if(kind === 'minus') return {big:'−×' + Math.abs(val), small:'pozor'};
+  /* plus / jack */
+  return {big:'×' + val, small: kind === 'jack' ? 'JACK' : 'bouchni'};
+}
+
+function bxShowMole(i, kind, val){
+  const m = bxMoles[i];
+  if(!m || m.up) return false;
+  const t = TOKENS[bxSel];
+  const band = BX_BANDS[bxBandOf(bxSel)];
+  m.up = true; m.hit = false; m.kind = kind; m.val = val;
+  const el = $('bxMole' + i);
+  if(!el) return false;
+  el.classList.remove('hit','plus','minus','bonus','jack');
+  el.classList.add(kind === 'jack' ? 'jack' : kind);
+  const lab = bxFmtMole(kind, val, t.cost);
+  const face = el.querySelector('.bx-face');
+  if(face){
+    const b = face.querySelector('b');
+    const s = face.querySelector('small');
+    if(b) b.textContent = lab.big;
+    if(s) s.textContent = lab.small;
+  }
+  /* force reflow před .up kvůli CSS přechodu */
+  void el.offsetWidth;
+  el.classList.add('up');
+  m.hideT = Date.now() + band.upMs;
+  bxTimer(()=>{
+    if(!bxOpenNow || !m.up || m.hit) return;
+    m.up = false;
+    el.classList.remove('up');
+    bxTimer(()=>el.classList.remove('plus','minus','bonus','jack'), 160);
+  }, band.upMs);
+  return true;
+}
+
+function bxCountUp(){
+  let n = 0;
+  for(const m of bxMoles) if(m && m.up && !m.hit) n++;
+  return n;
+}
+
+function bxSpawnOne(){
+  if(!bxBusy || !bxOpenNow) return;
+  const band = BX_BANDS[bxBandOf(bxSel)];
+  if(Date.now() >= bxRoundT0 + bxRoundMs){ bxEndRound(); return; }
+  if(bxCountUp() < band.maxUp){
+    const free = [];
+    for(let i = 0; i < BX_HOLES; i++) if(!bxMoles[i].up) free.push(i);
+    if(free.length){
+      const i = free[(Math.random() * free.length) | 0];
+      const roll = bxRollMole(band);
+      bxShowMole(i, roll.kind, roll.val);
+    }
+  }
+  bxTimer(bxSpawnOne, bxGap(band));
+}
+
+function bxPaintScore(playing){
+  const el = $('bxScVal');
+  const sub = $('bxScSub');
+  if(!el) return;
+  if(!playing && !bxBusy){
+    el.className = 'bx-sc-val';
+    setText(el, '0');
+    setText(sub, 'vyber žeton a bouchni Maxgreena');
+    return;
+  }
+  const v = Math.round(bxScore);
+  el.className = 'bx-sc-val' + (v < 0 ? ' neg' : (v > 0 ? ' pos' : ''));
+  setText(el, (v > 0 ? '+' : '') + fmt(v));
+  setText(sub, bxHits ? (bxHits + ' zásah' + (bxHits === 1 ? '' : (bxHits >= 2 && bxHits <= 4 ? 'y' : 'ů'))) : 'běží kolo…');
+}
+
+function bxStartTimerBar(ms){
+  const bar = $('bxTimerBar');
+  if(!bar) return;
+  bar.style.transition = 'none';
+  bar.style.transform = 'scaleX(1)';
+  void bar.offsetWidth;
+  bar.style.transition = 'transform ' + ms + 'ms linear';
+  bar.style.transform = 'scaleX(0)';
+}
+
+function bxStartRound(){
+  if(bxBusy || !bxOpenNow) return;
+  const t = TOKENS[bxSel];
+  if(tokCnt(t.id) < 1){
+    tick(200,.06);
+    toast('Nemáš žádný žeton „' + t.name + '“');
+    return;
+  }
+  S.tokens[t.id] = tokCnt(t.id) - 1;
+  if(!(S.tokens[t.id] > 0)) delete S.tokens[t.id];
+
+  const band = BX_BANDS[bxBandOf(bxSel)];
+  bxBusy = true;
+  bxScore = 0; bxHits = 0; bxStake = t.cost;
+  bxRoundMs = band.roundMs;
+  bxRoundT0 = Date.now();
+  bxClearTimers();
+  bxHideAll(true);
+  $('bxInner').classList.add('busy');
+  $('bxFinal').classList.remove('show');
+  bxFinalOpen = false;
+  bxNavSig = ''; bxRowSig = '';
+  bxPaintScore(true);
+  bxStartTimerBar(bxRoundMs);
+  renderBxUI(); renderHeader();
+  tick(640,.08);
+  /* první spawn hned, další ve smyčce */
+  bxTimer(bxSpawnOne, 180);
+  bxTimer(bxEndRound, bxRoundMs + 40);
+}
+
+function bxWhack(i){
+  if(!bxBusy || !bxOpenNow) return;
+  const m = bxMoles[i];
+  if(!m || !m.up || m.hit) return;
+  m.hit = true; m.up = false;
+  const el = $('bxMole' + i);
+  if(el){
+    el.classList.remove('up');
+    el.classList.add('hit');
+    bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 200);
+  }
+
+  let delta = 0;
+  let popCls = 'good';
+  let popTxt = '';
+  if(m.kind === 'bonus'){
+    delta = Math.round(m.val * bxStake);
+    popCls = 'gold';
+    popTxt = '+' + fmt(delta);
+    tick(880,.1);
+  } else if(m.kind === 'minus'){
+    delta = Math.round(m.val * bxStake); /* m.val je záporné */
+    popCls = 'bad';
+    popTxt = fmt(delta);
+    tick(180,.07);
+  } else {
+    delta = Math.round(m.val * bxStake);
+    popCls = m.kind === 'jack' ? 'gold' : 'good';
+    popTxt = '+' + fmt(delta);
+    if(m.kind === 'jack'){ tick(980,.12); fanfare(); }
+    else tick(760,.08);
+  }
+
+  bxScore += delta;
+  bxHits++;
+  S.bx.hits++;
+  bxPaintScore(true);
+
+  const pop = $('bxPop' + i);
+  if(pop){
+    pop.className = 'bx-pop ' + popCls;
+    pop.textContent = popTxt;
+    void pop.offsetWidth;
+    pop.classList.add('go');
+  }
+}
+
+function bxEndRound(){
+  if(!bxBusy || !bxOpenNow) return;
+  bxBusy = false;
+  bxClearTimers();
+  bxHideAll(false);
+  $('bxInner').classList.remove('busy');
+
+  const stake = bxStake;
+  const band = BX_BANDS[bxBandOf(bxSel)];
+  const raw = Math.round(bxScore);
+  const capChips = Math.round((band.cap || 2.2) * stake);
+  const won = Math.max(0, Math.min(raw, capChips));
+  const mult = stake > 0 ? Math.round((won / stake) * 100) / 100 : 0;
+
+  S.bx.games++;
+  S.bx.hist.unshift(raw > 0 ? mult : (raw < 0 ? -Math.round((-raw / stake) * 100) / 100 : 0));
+  if(S.bx.hist.length > 7) S.bx.hist.length = 7;
+  if(won > 0){ S.chips += won; S.bx.wins++; bumpChip(); }
+  if(won > S.bx.best) S.bx.best = won;
+
+  if(mult >= 3){
+    bxFlash('#9dffc0');
+    fxBurst('bxFx','bxBoard','bxWrap', 16, ['★','♛','●'], 1.15);
+    fanfare();
+  } else if(won > 0){
+    bxFlash('#7ce6ad');
+    fxBurst('bxFx','bxBoard','bxWrap', 8, ['★','●'], .75);
+    tick(860,.1);
+  } else {
+    tick(200,.06);
+  }
+
+  if(won > 0) toast((mult >= 3 ? '★ ' : '') + '×' + mult + '  +' + fmt(won));
+  else toast(raw < 0 ? 'Maxgreen tě trefil  −' + fmt(stake) : 'Nic  −' + fmt(stake));
+
+  if(won > 0 || mult >= 1.5) bxShowFinal(mult, won, stake, raw < 0);
+
+  bxNavSig = ''; bxRowSig = '';
+  bxPaintScore(false);
+  const bar = $('bxTimerBar');
+  if(bar){ bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; }
+  renderBxHist(); renderHeader(); renderBxUI(); checkAchs(); save(false);
+}
+
+function bxFlash(color){
+  const f = $('bxFlash');
+  f.style.setProperty('--fc', color);
+  f.classList.remove('go');
+  requestAnimationFrame(()=>f.classList.add('go'));
+}
+
+function bxShowFinal(mult, won, stake, lose){
+  if(!bxOpenNow) return;
+  const ico = $('bxFinIco');
+  ico.classList.toggle('lose', !!lose && won <= 0);
+  setText(ico, won > 0 ? '×' + mult : '✕');
+  const val = $('bxFinVal');
+  val.classList.toggle('lose', won <= 0);
+  setText(val, won > 0 ? '+' + fmt(won) + ' žetonů' : '−' + fmt(stake) + ' žetonů');
+  setHTML($('bxFinBd'), ['vsazeno ' + fmt(stake), 'her ' + S.bx.games,
+    'výher ' + S.bx.wins, 'rekord ' + fmt(S.bx.best)]
+    .map(x => '<span>' + x + '</span>').join(''));
+  $('bxFinal').classList.add('show');
+  bxFinalOpen = true;
+}
+function bxCloseFinal(){
+  if(!bxFinalOpen) return;
+  bxFinalOpen = false;
+  $('bxFinal').classList.remove('show');
+  tick(600,.06);
+}
+
+function renderBxHist(){
+  const sig = S.bx.hist.join(',');
+  if(sig === bxHistSig) return;
+  bxHistSig = sig;
+  setHTML($('bxHist'), S.bx.hist.slice(0, 7).map(m =>{
+    const cls = m < 0 ? 'neg' : (m <= 0 ? 'zero' : (m >= 3 ? 'big' : ''));
+    const label = m < 0 ? '−×' + Math.abs(m) : (m === 0 ? '×0' : '×' + m);
+    return '<i class="' + cls + '">' + label + '</i>';
+  }).join(''));
+}
+
+function renderBxUI(full){
+  if(!bxOpenNow) return;
+  const t = TOKENS[bxSel];
+  setText($('bxBankVal'), fmt(S.chips));
+
+  const nsig = TOKENS.map(x=>tokCnt(x.id)).join(',') + '|' + bxSel;
+  if(full || nsig !== bxNavSig){
+    bxNavSig = nsig;
+    const nav = $('bxNav');
+    const sx = nav.scrollLeft;
+    nav.innerHTML = TOKENS.map((tt,i)=>{
+      const n = tokCnt(tt.id);
+      const layers = n >= 8 ? '<i class="i2"></i><i class="i1"></i>' : (n >= 1 ? '<i class="i1"></i>' : '');
+      return '<div class="rl-chip' + (i===bxSel?' on':'') + (n?' has':'') + '" data-bx-sel="' + i + '" '
+        + 'style="--c1:' + tt.c1 + ';--c2:' + tt.c2 + '">'
+        + '<div class="cs">' + layers + tokHTML(tt, n > 0) + '</div>'
+        + '<em>' + fmt(tt.cost) + '</em>'
+        + '<small>' + (n ? '×' + n : '—') + '</small></div>';
+    }).join('');
+    if(full){
+      const on = nav.querySelector('.rl-chip.on');
+      if(on) nav.scrollLeft = on.offsetLeft - nav.clientWidth/2 + on.clientWidth/2;
+    } else nav.scrollLeft = sx;
+  }
+
+  const have = tokCnt(t.id);
+  const band = BX_BANDS[bxBandOf(bxSel)];
+  const bsig = [have, bxBusy?1:0, bxSel, S.chips>=t.cost?1:0].join('|');
+  if(full || bsig !== bxRowSig){
+    bxRowSig = bsig;
+    setHTML($('bxBetRow'),
+      '<div class="cf-tot"><span class="bi"></span><span>v ruce</span><b>' + fmt(t.cost) + '</b></div>'
+      + '<div class="cf-tot"><span>tempo</span><b>' + band.name + '</b></div>');
+
+    const go = $('bxGoBtn');
+    if(bxBusy){
+      go.classList.add('off');
+      setHTML(go, '<span>KOLEČKO…</span>');
+    } else if(have < 1){
+      go.classList.add('off');
+      setHTML(go, '<span>NEMÁŠ ŽETON</span>');
+    } else {
+      go.classList.remove('off');
+      setHTML(go, '<span class="bi"></span><span>BOUCHAT</span>');
+    }
+    $('bxBuy').classList.toggle('off', S.chips < t.cost || bxBusy);
+    $('bxInfo').classList.toggle('off', bxBusy);
+  }
+}
+
+$('bxClose').addEventListener('click', closeBouch);
+$('bxWrap').addEventListener('click', e=>{
+  if(bxFinalOpen && !e.target.closest('#bxClose')){ bxCloseFinal(); return; }
+  if(e.target.closest('#bxExBtn')){
+    if(bxBusy){ tick(200,.06); return; }
+    rouExOpen ? closeRouEx() : openRouEx('bx');
+    return;
+  }
+  const hole = e.target.closest('[data-bx-hole]');
+  if(hole){
+    if(bxBusy) bxWhack(parseInt(hole.dataset.bxHole, 10));
+    else tick(220,.05);
+    return;
+  }
+  const sel = e.target.closest('[data-bx-sel]');
+  if(sel){
+    const i = parseInt(sel.dataset.bxSel, 10);
+    if(i === bxSel || bxBusy) return;
+    bxSel = i;
+    bxNavSig = ''; bxRowSig = '';
+    tick(620,.07);
+    renderBxUI(true);
+    return;
+  }
+  if(e.target.closest('#bxGoBtn')){ bxStartRound(); return; }
+  if(e.target.closest('#bxInfo')){
+    if(bxBusy) return;
+    const band = BX_BANDS[bxBandOf(bxSel)];
+    showModal('Bouchnu Maxgreena',
+      'Vsaď jeden žeton a bouchej Maxgreena v dírách. '
+      + 'Zelené násobky (×0,3–×1,5) a zlaté bonusy přičítají výhru, rudým se vyhni. '
+      + 'Teď hraješ tempo „' + band.name + '“ – vyšší žetony = rychlejší a drsnější stůl.');
+    return;
+  }
+  if(e.target.closest('#bxBuy')){
+    if(bxBusy) return;
+    const tt = TOKENS[bxSel];
+    if(S.chips < tt.cost){ tick(200,.06); return; }
+    S.chips -= tt.cost; addToken(tt.id, 1); popTok = tt.id;
+    tick(900,.11);
+    bxNavSig = ''; bxRowSig = '';
+    renderBxUI(); renderHeader(); save(false);
+  }
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(!bxOpenNow) return;
+  if(!VIS() && bxBusy){
+    /* při skrytí okna kolo doběhne logicky při návratu přes timer; nic nerušit */
+  }
+});
+setInterval(()=>{
+  if(bxOpenNow && !bxBusy && VIS()) renderBxUI();
+}, 900);
+
+/* =====================================================================
    🎲 GAMBLE – jedno tlačítko v hlavičce, uvnitř rozcestník
    Maty, Kulička i Směnárna sedí pod jedním tlačítkem, ať se hlavička
    na úzkých telefonech nepere o místo.
@@ -7204,6 +7920,7 @@ $('gambleWrap').addEventListener('click', e=>{
     else if(o.dataset.gm === 'coin') openCoin();
     else if(o.dataset.gm === 'shell') openShell();
     else if(o.dataset.gm === 'pk') openPlinko();
+    else if(o.dataset.gm === 'bx') openBouch();
     return;
   }
   if(!e.target.closest('#gambleBox')) closeGamble();
