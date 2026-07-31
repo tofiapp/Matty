@@ -1991,17 +1991,37 @@
   }
   .bx-mole{
     position:absolute;left:50%;bottom:4%;width:78%;aspect-ratio:1;
-    margin-left:-39%;transform:translateY(118%) scale(.86);
+    margin-left:-39%;
+    transform:translate3d(0,118%,0) scale(.86);
     opacity:0;pointer-events:none;z-index:2;
-    transition:transform .1s cubic-bezier(.15,1.5,.35,1), opacity .07s ease;
-    filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));
+    will-change:transform, opacity;
+    backface-visibility:hidden;
+    contain:layout style;
   }
   .bx-mole.up{
-    transform:translateY(0) scale(1);opacity:1;
+    animation:bxRise .26s cubic-bezier(.22,1.12,.36,1) forwards;
+    pointer-events:auto;
+  }
+  .bx-mole.down{
+    animation:bxSink .22s cubic-bezier(.45,.0,.7,.25) forwards;
+    pointer-events:none;
   }
   .bx-mole.hit{
-    transform:translateY(42%) scale(.56) rotate(-26deg);opacity:0;
-    transition:transform .13s ease-in, opacity .13s ease-in;
+    animation:bxWhackOut .18s cubic-bezier(.4,.0,1,1) forwards;
+    pointer-events:none;
+  }
+  @keyframes bxRise{
+    0%{transform:translate3d(0,118%,0) scale(.86);opacity:0}
+    68%{transform:translate3d(0,-2%,0) scale(1.04);opacity:1}
+    100%{transform:translate3d(0,0,0) scale(1);opacity:1}
+  }
+  @keyframes bxSink{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:1}
+    100%{transform:translate3d(0,118%,0) scale(.86);opacity:0}
+  }
+  @keyframes bxWhackOut{
+    0%{transform:translate3d(0,0,0) scale(1) rotate(0deg);opacity:1}
+    100%{transform:translate3d(0,42%,0) scale(.55) rotate(-24deg);opacity:0}
   }
   .bx-mole .bx-face{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -2012,7 +2032,7 @@
     box-shadow:
       0 0 0 3px var(--ring, rgba(255,255,255,.4)),
       0 0 14px rgba(160,255,140,.35),
-      0 7px 14px rgba(0,0,0,.5),
+      0 8px 16px rgba(0,0,0,.55),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
   /* hodnota uprostřed žetonu – žádné dolní popisky typu */
@@ -2040,20 +2060,20 @@
     box-shadow:
       0 0 0 3px var(--ring),
       0 0 18px rgba(255,210,80,.5),
-      0 7px 14px rgba(0,0,0,.5),
+      0 8px 16px rgba(0,0,0,.55),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
   .bx-mole.bonus .bx-tag{background:rgba(42,30,6,.94);border-color:rgba(255,213,106,.7)}
   .bx-mole.bonus .bx-tag b{color:#ffe29a}
   .bx-mole.jack{--ring:#ffe29a}
   .bx-mole.jack .bx-face .tok{
-    animation:bxJack .4s ease-in-out infinite alternate;
+    animation:bxJack .55s ease-in-out infinite alternate;
   }
   .bx-mole.jack .bx-tag{background:rgba(40,28,8,.95);border-color:rgba(255,226,154,.8)}
   .bx-mole.jack .bx-tag b{color:#fff0b8}
   @keyframes bxJack{
-    from{filter:brightness(1) saturate(1)}
-    to{filter:brightness(1.22) saturate(1.15)}
+    from{box-shadow:0 0 0 3px var(--ring), 0 0 10px rgba(255,226,154,.35), 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.28)}
+    to{box-shadow:0 0 0 3px var(--ring), 0 0 22px rgba(255,226,154,.7), 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.28)}
   }
   .bx-pop{
     position:absolute;left:50%;top:2%;z-index:4;pointer-events:none;
@@ -2471,6 +2491,15 @@
   body.lowfx .bx-pop.go,
   body.lowfx .tok.shine::after{
     animation:none!important;
+  }
+  body.lowfx .bx-mole.up{
+    animation:none!important;
+    transform:translate3d(0,0,0) scale(1);opacity:1;
+  }
+  body.lowfx .bx-mole.down,
+  body.lowfx .bx-mole.hit{
+    animation:none!important;
+    transform:translate3d(0,118%,0) scale(.86);opacity:0;
   }
   body.lowfx .pk-spark.go{opacity:.9;transform:scale(1.3)}
   body.lowfx .card.back.bkx::after{mix-blend-mode:normal!important;opacity:.55}
@@ -7612,11 +7641,11 @@ function bxHideAll(instant){
     m.up = false; m.hit = false; m.kind = null; m.val = 0; m.graceUntil = 0;
     const el = $('bxMole' + i);
     if(!el) continue;
-    if(instant) el.classList.remove('up','hit','plus','minus','bonus','jack');
+    if(instant) el.classList.remove('up','down','hit','plus','minus','bonus','jack');
     else {
       el.classList.remove('up');
       el.classList.add('hit');
-      bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 180);
+      bxTimer(()=>el.classList.remove('hit','down','plus','minus','bonus','jack'), 200);
     }
   }
 }
@@ -7646,6 +7675,17 @@ function bxMoleAlive(m){
   return m.graceUntil > 0 && Date.now() <= m.graceUntil;
 }
 
+function bxPaintMoleFace(el, t, kind, val){
+  const face = el.querySelector('.bx-face');
+  if(face && face.dataset.tid !== t.id){
+    face.innerHTML = tokHTML(t, true);
+    face.dataset.tid = t.id;
+  }
+  const lab = bxFmtMole(kind, val, t.cost);
+  const tag = el.querySelector('.bx-tag b');
+  if(tag) tag.textContent = lab;
+}
+
 function bxShowMole(i, kind, val){
   const m = bxMoles[i];
   if(!m || m.up || bxMoleAlive(m)) return false;
@@ -7654,27 +7694,28 @@ function bxShowMole(i, kind, val){
   m.up = true; m.hit = false; m.kind = kind; m.val = val; m.graceUntil = 0;
   const el = $('bxMole' + i);
   if(!el) return false;
-  el.classList.remove('hit','plus','minus','bonus','jack');
+  el.classList.remove('hit','down','up','plus','minus','bonus','jack');
   el.classList.add(kind === 'jack' ? 'jack' : kind);
-  const lab = bxFmtMole(kind, val, t.cost);
-  const face = el.querySelector('.bx-face');
-  if(face) face.innerHTML = tokHTML(t, true);
-  const tag = el.querySelector('.bx-tag b');
-  if(tag) tag.textContent = lab;
-  /* force reflow před .up kvůli CSS přechodu */
-  void el.offsetWidth;
-  el.classList.add('up');
+  bxPaintMoleFace(el, t, kind, val);
+  /* dvojité rAF = plynulý start keyframe bez layout thrash */
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      if(!bxOpenNow || !m.up || m.hit) return;
+      el.classList.add('up');
+    });
+  });
   bxTimer(()=>{
     if(!bxOpenNow || !m.up || m.hit) return;
     m.up = false;
     m.graceUntil = Date.now() + BX_HIT_GRACE;
     el.classList.remove('up');
+    el.classList.add('down');
     bxTimer(()=>{
       if(m.hit){ if(bxEnding) bxMaybeFinish(); return; }
       m.kind = null; m.val = 0; m.graceUntil = 0;
-      el.classList.remove('plus','minus','bonus','jack');
+      el.classList.remove('down','plus','minus','bonus','jack');
       if(bxEnding) bxMaybeFinish();
-    }, BX_HIT_GRACE + 30);
+    }, BX_HIT_GRACE + 40);
   }, band.upMs);
   return true;
 }
@@ -7788,13 +7829,13 @@ function bxWhack(i){
   m.hit = true; m.up = false; m.graceUntil = 0;
   const el = $('bxMole' + i);
   if(el){
-    el.classList.remove('up');
+    el.classList.remove('up','down');
     el.classList.add('hit');
     bxTimer(()=>{
       m.kind = null; m.val = 0;
-      el.classList.remove('hit','plus','minus','bonus','jack');
+      el.classList.remove('hit','down','plus','minus','bonus','jack');
       if(bxEnding) bxMaybeFinish();
-    }, 160);
+    }, 200);
   }
   const hole = el && el.closest('.bx-hole');
   if(hole){
