@@ -2012,44 +2012,20 @@
   .bx-mole .bx-face{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   }
-  /* Maxgreen hlava – výrazná CSS postava */
-  .bx-mg{
-    position:relative;width:94%;height:94%;border-radius:50%;
-    background:
-      radial-gradient(circle at 32% 26%, rgba(255,255,255,.42) 0%, transparent 26%),
-      radial-gradient(circle at 50% 58%, var(--mg2,#98e848) 0 38%, var(--mg1,#36a820) 64%, var(--mg0,#145810) 100%);
+  /* skutečný vsazený žeton + barevný lem podle typu */
+  .bx-mole .bx-face .tok{
+    width:100%;height:100%;margin:0;font-size:clamp(20px,6.6vw,30px);
     box-shadow:
-      0 0 0 3px var(--ring,#9aef4a),
-      0 5px 12px rgba(0,0,0,.5),
-      inset 0 -10px 14px rgba(0,0,0,.32),
-      inset 0 6px 10px rgba(255,255,255,.28);
-  }
-  .bx-mg::before,.bx-mg::after{
-    content:"";position:absolute;width:20%;height:22%;border-radius:50%;
-    background:#1a1408;
-    top:33%;
-    box-shadow:inset 3px 3px 0 #fff8e0, 0 1px 0 rgba(0,0,0,.2);
-  }
-  .bx-mg::before{left:22%}
-  .bx-mg::after{right:22%}
-  .bx-mg i.m{
-    position:absolute;left:30%;right:30%;bottom:23%;height:13%;
-    border-radius:0 0 14px 14px;background:#1a1408;
-    box-shadow:inset 0 2px 0 rgba(220,60,60,.4);
-    font-style:normal;
-  }
-  .bx-mg i.h{
-    position:absolute;left:16%;right:16%;top:-7%;height:24%;
-    border-radius:44% 44% 10% 10%;
-    background:linear-gradient(180deg,#a07030 0%, #6a4218 45%, #3a2208 100%);
-    box-shadow:0 3px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,230,180,.4);
-    font-style:normal;
+      0 0 0 3px var(--ring, rgba(255,255,255,.4)),
+      0 0 14px rgba(160,255,140,.35),
+      0 7px 14px rgba(0,0,0,.5),
+      inset 0 0 0 1px rgba(0,0,0,.28);
   }
   .bx-mole .bx-tag{
     position:absolute;left:50%;bottom:2%;transform:translateX(-50%);
     z-index:3;min-width:72%;padding:3px 7px 4px;border-radius:10px;
     text-align:center;pointer-events:none;
-    background:rgba(10,8,14,.88);border:1px solid var(--ring, rgba(255,255,255,.3));
+    background:rgba(6,18,10,.88);border:1px solid var(--ring, rgba(255,255,255,.3));
     box-shadow:0 2px 8px rgba(0,0,0,.5);
   }
   .bx-mole .bx-tag b{
@@ -2061,32 +2037,32 @@
     display:block;font-size:clamp(7px,2vw,9px);font-weight:800;
     color:rgba(255,255,255,.72);line-height:1;margin-top:1px;letter-spacing:.04em;
   }
-  .bx-mole.plus{--ring:#b8ff6a;--mg1:#3aa820;--mg2:#b4f85a;--mg0:#1a5c12}
-  .bx-mole.plus .bx-tag{background:rgba(12,32,8,.9);border-color:rgba(184,255,106,.6)}
-  .bx-mole.plus .bx-tag b{color:#d4ff9a}
-  .bx-mole.minus{--ring:#ff7a7a;--mg1:#8a2820;--mg2:#e07060;--mg0:#3a100c}
-  .bx-mole.minus .bx-mg i.m{border-radius:14px 14px 0 0;bottom:28%;height:10%}
-  .bx-mole.minus .bx-tag{background:rgba(40,8,8,.92);border-color:rgba(255,120,120,.55)}
+  .bx-mole.plus{--ring:#9dffc0}
+  .bx-mole.plus .bx-tag{background:rgba(8,42,22,.9);border-color:rgba(157,255,192,.55)}
+  .bx-mole.plus .bx-tag b{color:#c8ffe0}
+  .bx-mole.minus{--ring:#ff7a7a}
+  .bx-mole.minus .bx-face .tok{filter:saturate(.8) brightness(.9)}
+  .bx-mole.minus .bx-tag{background:rgba(48,10,10,.92);border-color:rgba(255,120,120,.55)}
   .bx-mole.minus .bx-tag b{color:#ffb0b0}
-  .bx-mole.bonus{--ring:#ffd56a;--mg1:#c4a020;--mg2:#ffe28a;--mg0:#5c4010}
-  .bx-mole.bonus .bx-mg{
+  .bx-mole.bonus{--ring:#ffd56a}
+  .bx-mole.bonus .bx-face .tok{
     box-shadow:
       0 0 0 3px var(--ring),
-      0 0 20px rgba(255,210,80,.45),
-      inset 0 -8px 14px rgba(0,0,0,.3),
-      inset 0 6px 10px rgba(255,255,255,.35);
+      0 0 18px rgba(255,210,80,.5),
+      0 7px 14px rgba(0,0,0,.5),
+      inset 0 0 0 1px rgba(0,0,0,.28);
   }
-  .bx-mole.bonus .bx-tag{background:rgba(40,28,6,.92);border-color:rgba(255,213,106,.65)}
+  .bx-mole.bonus .bx-tag{background:rgba(42,30,6,.92);border-color:rgba(255,213,106,.65)}
   .bx-mole.bonus .bx-tag b{color:#ffe29a}
-  .bx-mole.jack{--ring:#ffe29a;--mg1:#5cb820;--mg2:#e8ff7a;--mg0:#2a6c14}
-  .bx-mole.jack .bx-mg{
+  .bx-mole.jack{--ring:#ffe29a}
+  .bx-mole.jack .bx-face .tok{
     animation:bxJack .4s ease-in-out infinite alternate;
   }
   .bx-mole.jack .bx-tag{background:rgba(40,28,8,.94);border-color:rgba(255,226,154,.75)}
   .bx-mole.jack .bx-tag b{color:#fff0b8}
   @keyframes bxJack{
-    from{filter:brightness(1) saturate(1);transform:scale(1)}
-    to{filter:brightness(1.2) saturate(1.2);transform:scale(1.04)}
+    from{filter:brightness(1) saturate(1)}
+    to{filter:brightness(1.22) saturate(1.15)}
   }
   .bx-pop{
     position:absolute;left:50%;top:6%;z-index:4;pointer-events:none;
@@ -2511,7 +2487,7 @@
   body.lowfx .pk-fin-ico,
   body.lowfx .bx-flash.go,
   body.lowfx .bx-fin-ico,
-  body.lowfx .bx-mole.jack .bx-mg,
+  body.lowfx .bx-mole.jack .bx-face .tok,
   body.lowfx .bx-hole.smash::after,
   body.lowfx .bx-pop.go,
   body.lowfx .tok.shine::after{
@@ -2861,9 +2837,9 @@
         <div class="bx-board" id="bxBoard"></div>
       </div>
       <div class="bx-legend" id="bxLegend">
-        <span class="lg-p">zelený Maxgreen</span>
-        <span class="lg-m">rudý pozor</span>
-        <span class="lg-b">zlatý bonus</span>
+        <span class="lg-p">+ násobek</span>
+        <span class="lg-m">− vyhni se</span>
+        <span class="lg-b">bonus žetony</span>
       </div>
       <div class="cf-betrow bx-betrow" id="bxBetRow"></div>
     </div>
@@ -7546,8 +7522,8 @@ setInterval(()=>{
 }, 900);
 
 /* =====================================================================
-   🔨 BOUCHNU MAXGREENA – arcade booth s Maxgreenem
-   Vsaď žeton, z děr vykukuje Maxgreen s násobky / bonusy.
+   🔨 BOUCHNU MAXGREENA – krtko se žetony
+   Vsaď žeton, z děr vykukují žetony s násobky / bonusy.
    Bouchej zelené a zlaté, rudým se vyhni. Každé kolo = přesně 20 vystrčení.
    Hit jde přes pointerdown + krátkou grace, ať rychlé tempo drží zásahy.
 ===================================================================== */
@@ -7637,14 +7613,12 @@ function bxBuildBoard(){
     bxHideAll(true);
     return;
   }
-  bxBoardVer = 3;
+  bxBoardVer = 4;
   board.innerHTML = Array.from({length:BX_HOLES}, (_,i)=>
     '<div class="bx-hole" data-bx-hole="' + i + '">'
     + '<div class="bx-well">'
     +   '<div class="bx-mole" id="bxMole' + i + '">'
-    +     '<div class="bx-face">'
-    +       '<div class="bx-mg"><i class="h"></i><i class="m"></i></div>'
-    +     '</div>'
+    +     '<div class="bx-face" id="bxFace' + i + '"></div>'
     +     '<div class="bx-tag"><b></b><small></small></div>'
     +   '</div>'
     + '</div>'
@@ -7710,6 +7684,8 @@ function bxShowMole(i, kind, val){
   el.classList.remove('hit','plus','minus','bonus','jack');
   el.classList.add(kind === 'jack' ? 'jack' : kind);
   const lab = bxFmtMole(kind, val, t.cost);
+  const face = el.querySelector('.bx-face');
+  if(face) face.innerHTML = tokHTML(t, true);
   const tag = el.querySelector('.bx-tag');
   if(tag){
     const b = tag.querySelector('b');
@@ -8068,7 +8044,7 @@ $('bxWrap').addEventListener('click', e=>{
     if(bxBusy) return;
     const band = BX_BANDS[bxBandOf(bxSel)];
     showModal('Bouchnu Maxgreena',
-      'Vsaď jeden žeton – za kolo vyskočí přesně 20× Maxgreen z děr. '
+      'Vsaď jeden žeton – za kolo vyskočí přesně 20 žetonů z děr. '
       + 'Bouchej zelené násobky a zlaté bonusy, rudým se vyhni. '
       + 'Teď hraješ tempo „' + band.name + '“ – vyšší žetony = rychlejší a drsnější stůl.');
     return;
