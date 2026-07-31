@@ -1841,8 +1841,18 @@
     position:fixed;inset:0;z-index:58;display:none;overflow:hidden;
     contain:strict;content-visibility:auto;
     background:
-      radial-gradient(ellipse at 50% 18%, #2a7a48 0%, transparent 42%),
-      radial-gradient(ellipse at 50% 70%, #143822 0%, #0a1f14 55%, #040d08 100%);
+      radial-gradient(ellipse at 50% 8%, rgba(120,210,140,.22) 0%, transparent 38%),
+      radial-gradient(ellipse at 18% 82%, rgba(40,90,55,.35) 0%, transparent 42%),
+      radial-gradient(ellipse at 84% 70%, rgba(20,60,35,.4) 0%, transparent 40%),
+      repeating-linear-gradient(135deg,
+        rgba(255,255,255,.015) 0 2px, transparent 2px 7px),
+      radial-gradient(ellipse at 50% 42%, #1f6b3f 0%, #124a2c 48%, #0a2416 78%, #030a06 100%);
+  }
+  .bx-wrap::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.55) 0%, transparent 48%),
+      linear-gradient(180deg, rgba(0,0,0,.28) 0%, transparent 18%, transparent 72%, rgba(0,0,0,.45) 100%);
   }
   .bx-wrap.show{display:block;content-visibility:visible}
   .bx-flash{
@@ -1854,6 +1864,7 @@
     position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
     padding-top:env(safe-area-inset-top);contain:layout style;
   }
+  .bx-inner .sl-top{padding-bottom:2px}
   .bx-inner .sl-bank{color:#c8ffe0;text-shadow:0 0 12px rgba(80,220,140,.35)}
   .bx-inner .rl-exbtn{border-color:rgba(120,230,170,.5);color:#c8ffe0}
   .bx-inner .rl-tray{
@@ -1866,11 +1877,11 @@
   .bx-inner .rl-spin{color:#0d2a18;background:#3ecf7a;border-color:#b8ffd4}
   .bx-inner .rl-spin.off{color:#8aa896;background:#24382c;border-color:rgba(255,255,255,.14)}
   .bx-mid{
-    flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;padding:0 9px 10px;
-    display:flex;flex-direction:column;justify-content:center;gap:8px;
+    flex:1 1 0;min-height:0;overflow:hidden;
+    padding:2px 10px 6px;
+    display:flex;flex-direction:column;justify-content:stretch;gap:5px;
   }
-  .bx-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:18px}
+  .bx-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:16px;flex:0 0 auto}
   .bx-hist i{
     padding:2px 7px;border-radius:10px;font-style:normal;
     font-family:var(--fun);font-size:9.5px;font-weight:800;color:#12301c;
@@ -1881,108 +1892,160 @@
   .bx-hist i.neg{background:linear-gradient(180deg,#ff9a9a,#c43a3a);color:#3a0a0a}
 
   .bx-score{
-    text-align:center;min-height:42px;
+    text-align:center;flex:0 0 auto;
     font-family:var(--fun);font-weight:900;letter-spacing:.02em;
     color:#e8fff2;text-shadow:0 2px 10px rgba(0,0,0,.55);
   }
   .bx-score .bx-sc-val{
-    font-size:clamp(22px,7vw,34px);line-height:1.05;
+    font-size:clamp(24px,7.2vw,36px);line-height:1.02;
   }
   .bx-score .bx-sc-val.neg{color:#ff9a9a}
   .bx-score .bx-sc-val.pos{color:#9dffc0}
   .bx-score small{
-    display:block;margin-top:2px;font-size:11px;font-weight:700;
+    display:block;margin-top:1px;font-size:11px;font-weight:700;
     color:rgba(200,255,220,.65);letter-spacing:.06em;
   }
   .bx-timer{
-    height:6px;border-radius:99px;overflow:hidden;max-width:430px;width:100%;margin:0 auto;
-    background:rgba(0,0,0,.35);border:1px solid rgba(120,230,170,.25);
+    height:5px;border-radius:99px;overflow:hidden;width:min(100%,360px);margin:0 auto;
+    background:rgba(0,0,0,.4);border:1px solid rgba(120,230,170,.28);
+    flex:0 0 auto;box-shadow:inset 0 1px 3px rgba(0,0,0,.45);
   }
   .bx-timer i{
     display:block;height:100%;width:100%;transform-origin:left center;
-    background:linear-gradient(90deg,#6fe0a0,#e8ff6a);border-radius:99px;
-    transform:scaleX(1);
+    background:linear-gradient(90deg,#3ecf7a,#c8ff6a 70%,#ffe29a);
+    border-radius:99px;transform:scaleX(1);
+    box-shadow:0 0 8px rgba(100,220,140,.35);
   }
-  .bx-timer.run i{transition:transform linear}
 
+  .bx-arena{
+    flex:1 1 0;min-height:0;width:100%;
+    display:flex;align-items:center;justify-content:center;
+    container-type:size;
+  }
   .bx-board{
-    width:100%;max-width:390px;margin:0 auto;position:relative;
-    display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;
-    padding:14px 10px 8px;border-radius:18px;
+    width:min(100%, 440px);
+    width:min(100cqw, 100cqh, 440px);
+    aspect-ratio:1;height:auto;max-width:100%;max-height:100%;
+    position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+    gap:clamp(6px,1.8vw,12px);padding:clamp(10px,2.6vw,16px);
+    border-radius:22px;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(90,200,120,.18), transparent 55%),
-      linear-gradient(180deg,rgba(20,70,40,.55),rgba(8,30,18,.7));
-    border:1px solid rgba(120,230,170,.22);
-    box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+      radial-gradient(ellipse at 50% 28%, rgba(70,180,110,.22), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.35), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 5px),
+      linear-gradient(165deg,#1a6b3e 0%, #145232 42%, #0d3a22 100%);
+    border:3px solid #8b5a2b;
+    box-shadow:
+      0 0 0 2px #c49a5a,
+      0 0 0 5px #5c3a18,
+      0 14px 28px rgba(0,0,0,.55),
+      inset 0 0 50px rgba(0,0,0,.28),
+      inset 0 2px 0 rgba(255,255,255,.08);
     contain:layout style;
   }
+  .bx-board::before{
+    content:"";position:absolute;inset:5px;border-radius:17px;pointer-events:none;z-index:0;
+    border:1px solid rgba(180,255,200,.1);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+  }
   .bx-hole{
-    position:relative;aspect-ratio:1;cursor:pointer;
+    position:relative;min-height:0;cursor:pointer;z-index:1;
     display:flex;align-items:flex-end;justify-content:center;
     -webkit-tap-highlight-color:transparent;user-select:none;
   }
-  .bx-pit{
-    position:absolute;left:12%;right:12%;bottom:6%;height:38%;
-    border-radius:50%;
+  .bx-hole:active{filter:brightness(1.08)}
+  .bx-well{
+    position:absolute;left:6%;right:6%;top:0;bottom:20%;
+    overflow:hidden;z-index:2;pointer-events:none;
+  }
+  .bx-rim{
+    position:absolute;left:8%;right:8%;bottom:4%;height:42%;
+    border-radius:50%;pointer-events:none;z-index:1;
     background:
-      radial-gradient(circle at 50% 35%, #1a120c 0%, #0a0705 70%, #000 100%);
+      radial-gradient(ellipse at 50% 30%, #d4a86a 0%, #8b5a2b 38%, #4a2e10 72%, #2a1808 100%);
     box-shadow:
-      inset 0 6px 10px rgba(0,0,0,.75),
-      0 0 0 2px rgba(60,40,20,.55),
-      0 3px 0 rgba(90,160,90,.25);
+      0 2px 0 rgba(255,220,160,.25),
+      0 4px 8px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,230,180,.35);
+  }
+  .bx-pit{
+    position:absolute;left:14%;right:14%;bottom:8%;height:34%;
+    border-radius:50%;z-index:1;
+    background:
+      radial-gradient(circle at 50% 28%, #2a1a10 0%, #120a06 55%, #000 100%);
+    box-shadow:
+      inset 0 8px 12px rgba(0,0,0,.85),
+      inset 0 -2px 4px rgba(80,50,20,.35),
+      0 1px 0 rgba(200,160,90,.2);
   }
   .bx-mole{
-    position:absolute;left:50%;bottom:22%;width:72%;aspect-ratio:1;
-    margin-left:-36%;transform:translateY(110%) scale(.85);
+    position:absolute;left:50%;bottom:0;width:86%;aspect-ratio:1;
+    margin-left:-43%;transform:translateY(112%) scale(.84);
     opacity:0;pointer-events:none;z-index:2;
-    transition:transform .16s cubic-bezier(.2,1.4,.4,1), opacity .12s ease;
-    filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));
+    transition:transform .11s cubic-bezier(.15,1.45,.35,1), opacity .08s ease;
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.5));
   }
   .bx-mole.up{
-    transform:translateY(0) scale(1);opacity:1;pointer-events:auto;
+    transform:translateY(8%) scale(1);opacity:1;pointer-events:auto;
   }
   .bx-mole.hit{
-    transform:translateY(20%) scale(.7) rotate(-18deg);opacity:0;
-    transition:transform .18s ease-in, opacity .18s ease-in;
+    transform:translateY(40%) scale(.62) rotate(-22deg);opacity:0;
+    transition:transform .14s ease-in, opacity .14s ease-in;
   }
   .bx-mole .bx-face{
-    width:100%;height:100%;border-radius:50%;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    border:2px solid rgba(255,255,255,.35);
-    background:
-      radial-gradient(66% 54% at 31% 15%, rgba(255,255,255,.45) 0%, transparent 70%),
-      radial-gradient(circle at 50% 55%, var(--c2) 0 38%, var(--c1) 62%, var(--c1) 100%);
-    box-shadow:inset 0 -4px 8px rgba(0,0,0,.35), inset 0 3px 5px rgba(255,255,255,.35);
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   }
-  .bx-mole .bx-face b{
-    font-family:var(--fun);font-weight:900;font-size:clamp(13px,4.2vw,18px);
-    color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.7);
+  .bx-mole .bx-face .tok{
+    width:100%;height:100%;margin:0;font-size:clamp(18px,6.2vw,28px);
+    box-shadow:
+      0 0 0 2px var(--ring, rgba(255,255,255,.35)),
+      0 6px 12px rgba(0,0,0,.5),
+      inset 0 0 0 1px rgba(0,0,0,.3);
   }
-  .bx-mole .bx-face small{
-    font-size:clamp(8px,2.4vw,10px);font-weight:800;margin-top:1px;
-    color:rgba(255,255,255,.75);line-height:1;
+  .bx-mole .bx-tag{
+    position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+    z-index:3;min-width:68%;padding:2px 6px 3px;border-radius:9px;
+    text-align:center;pointer-events:none;
+    background:rgba(6,16,10,.82);border:1px solid var(--ring, rgba(255,255,255,.3));
+    box-shadow:0 2px 6px rgba(0,0,0,.45);
   }
-  .bx-mole.plus{--c1:#1f8f52;--c2:#8dffb8}
-  .bx-mole.plus .bx-face{border-color:rgba(180,255,210,.65)}
-  .bx-mole.minus{--c1:#a02828;--c2:#ff9a9a}
-  .bx-mole.minus .bx-face{border-color:rgba(255,170,170,.65)}
-  .bx-mole.bonus{--c1:#c49220;--c2:#ffe29a}
-  .bx-mole.bonus .bx-face{border-color:rgba(255,230,160,.75)}
-  .bx-mole.jack{--c1:#c43a7a;--c2:#ffc0e0}
-  .bx-mole.jack .bx-face{
-    border-color:#ffd0ea;
-    animation:bxJack .5s ease-in-out infinite alternate;
+  .bx-mole .bx-tag b{
+    display:block;font-family:var(--fun);font-weight:900;
+    font-size:clamp(11px,3.4vw,15px);line-height:1.05;
+    color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);
   }
+  .bx-mole .bx-tag small{
+    display:block;font-size:clamp(7px,2vw,9px);font-weight:800;
+    color:rgba(255,255,255,.7);line-height:1;margin-top:1px;letter-spacing:.04em;
+  }
+  .bx-mole.plus{--ring:#7dffb4}
+  .bx-mole.plus .bx-tag{background:rgba(8,48,24,.88);border-color:rgba(125,255,180,.55)}
+  .bx-mole.plus .bx-tag b{color:#b8ffd4}
+  .bx-mole.minus{--ring:#ff7a7a}
+  .bx-mole.minus .bx-face .tok{filter:saturate(.85) brightness(.92)}
+  .bx-mole.minus .bx-tag{background:rgba(48,10,10,.9);border-color:rgba(255,120,120,.55)}
+  .bx-mole.minus .bx-tag b{color:#ffb0b0}
+  .bx-mole.bonus{--ring:#ffd56a}
+  .bx-mole.bonus .bx-tag{background:rgba(48,34,6,.9);border-color:rgba(255,213,106,.6)}
+  .bx-mole.bonus .bx-tag b{color:#ffe29a}
+  .bx-mole.jack{--ring:#ff9ad4}
+  .bx-mole.jack .bx-face .tok{
+    animation:bxJack .45s ease-in-out infinite alternate;
+  }
+  .bx-mole.jack .bx-tag{background:rgba(48,12,32,.92);border-color:rgba(255,154,212,.65)}
+  .bx-mole.jack .bx-tag b{color:#ffc0e0}
   @keyframes bxJack{
-    from{filter:brightness(1)}
-    to{filter:brightness(1.25)}
+    from{filter:brightness(1) saturate(1)}
+    to{filter:brightness(1.22) saturate(1.15)}
   }
   .bx-pop{
-    position:absolute;left:50%;top:18%;z-index:3;pointer-events:none;
+    position:absolute;left:50%;top:10%;z-index:4;pointer-events:none;
     font-family:var(--fun);font-weight:900;font-size:clamp(14px,4vw,18px);
     transform:translate(-50%,0);opacity:0;
   }
-  .bx-pop.go{animation:bxPop .55s ease-out forwards}
+  .bx-pop.go{animation:bxPop .5s ease-out forwards}
   .bx-pop.good{color:#9dffc0;text-shadow:0 0 10px rgba(80,220,140,.7)}
   .bx-pop.bad{color:#ff9a9a;text-shadow:0 0 10px rgba(220,60,60,.7)}
   .bx-pop.gold{color:#ffe29a;text-shadow:0 0 10px rgba(255,200,80,.7)}
@@ -1992,7 +2055,7 @@
     100%{opacity:0;transform:translate(-50%,-44px) scale(1)}
   }
   .bx-legend{
-    display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+    display:flex;flex-wrap:wrap;gap:5px;justify-content:center;flex:0 0 auto;
     font-family:var(--fun);font-size:10px;font-weight:700;color:rgba(210,255,230,.7);
   }
   .bx-legend span{
@@ -2002,9 +2065,15 @@
   .bx-legend .lg-p{color:#9dffc0;border-color:rgba(120,230,170,.35)}
   .bx-legend .lg-m{color:#ff9a9a;border-color:rgba(255,120,120,.35)}
   .bx-legend .lg-b{color:#ffe29a;border-color:rgba(255,210,100,.35)}
+  .bx-betrow{flex:0 0 auto}
 
   .bx-inner.busy .rl-tray,
-  .bx-inner.busy .rl-bottom{pointer-events:none;opacity:.45}
+  .bx-inner.busy .rl-bottom{display:none}
+  .bx-inner.busy .bx-legend{display:none}
+  .bx-inner.busy .bx-betrow{display:none}
+  .bx-inner.busy .bx-board{
+    width:min(100cqw, 100cqh, 480px);
+  }
 
   .bx-final{background:radial-gradient(ellipse at 50% 42%, rgba(24,80,48,.95), rgba(4,14,8,.97) 72%)}
   .bx-fin-ico{
@@ -2393,7 +2462,7 @@
   body.lowfx .pk-fin-ico,
   body.lowfx .bx-flash.go,
   body.lowfx .bx-fin-ico,
-  body.lowfx .bx-mole.jack .bx-face,
+  body.lowfx .bx-mole.jack .bx-face .tok,
   body.lowfx .bx-pop.go,
   body.lowfx .tok.shine::after{
     animation:none!important;
@@ -2738,13 +2807,15 @@
         <small id="bxScSub">vyber žeton a bouchni Maxgreena</small>
       </div>
       <div class="bx-timer" id="bxTimer"><i id="bxTimerBar"></i></div>
-      <div class="bx-board" id="bxBoard"></div>
+      <div class="bx-arena">
+        <div class="bx-board" id="bxBoard"></div>
+      </div>
       <div class="bx-legend" id="bxLegend">
         <span class="lg-p">+ násobek</span>
         <span class="lg-m">− vyhni se</span>
         <span class="lg-b">bonus žetony</span>
       </div>
-      <div class="cf-betrow" id="bxBetRow"></div>
+      <div class="cf-betrow bx-betrow" id="bxBetRow"></div>
     </div>
     <div class="rl-tray" id="bxNav"></div>
     <div class="rl-bottom">
@@ -7430,9 +7501,10 @@ setInterval(()=>{
 /* =====================================================================
    🔨 BOUCHNU MAXGREENA – klasický krtko se žetony
    Vsaď žeton, z děr vykukují kladné / záporné násobky a bonusové částky.
-   Bouchej zelené a zlaté, rudým se vyhni. RTP sedí ke Svartě (~55–65 %).
+   Bouchej zelené a zlaté, rudým se vyhni. Každé kolo = přesně 20 vystrčení.
 ===================================================================== */
 const BX_HOLES = 9;
+const BX_POPS = 20;
 /* Pásma podle žetonu – průměrné RTP ~51–57 % (jako Svarta), strop drží skill farm. */
 const BX_BANDS = [
   { name:'klidná',
@@ -7440,22 +7512,22 @@ const BX_BANDS = [
     minus:[-.6,-.8,-1,-1.3],
     bonus:[.12,.2,.3,.45],
     jack:[2,2.5], jp:.025,
-    wPlus:.48, wMinus:.34, wBonus:.18,
-    upMs:920, gap:[700,1050], roundMs:9000, maxUp:2, cap:2.2 },
+    wPlus:.46, wMinus:.36, wBonus:.18,
+    upMs:560, gap:[360,520], maxUp:3, burst:2, cap:2.2 },
   { name:'ostrá',
     plus:[.3,.4,.5,.6,.8,1.1,1.5],
     minus:[-.9,-1.2,-1.5,-2],
     bonus:[.12,.22,.35,.55],
     jack:[2.2,3], jp:.028,
-    wPlus:.43, wMinus:.40, wBonus:.17,
-    upMs:760, gap:[620,960], roundMs:9000, maxUp:2, cap:2.4 },
+    wPlus:.42, wMinus:.41, wBonus:.17,
+    upMs:420, gap:[270,410], maxUp:3, burst:2, cap:2.4 },
   { name:'divoká',
     plus:[.35,.45,.6,.8,1.1,1.5,2],
     minus:[-1.2,-1.6,-2,-2.5,-3],
     bonus:[.15,.28,.5,.8],
     jack:[3.5,5], jp:.03,
-    wPlus:.40, wMinus:.43, wBonus:.17,
-    upMs:600, gap:[520,820], roundMs:10000, maxUp:3, cap:2.8 },
+    wPlus:.38, wMinus:.45, wBonus:.17,
+    upMs:330, gap:[200,320], maxUp:4, burst:2, cap:2.8 },
 ];
 const bxBandOf = i => i <= 3 ? 0 : (i <= 8 ? 1 : 2);
 const bxPick = arr => arr[(Math.random() * arr.length) | 0];
@@ -7468,10 +7540,11 @@ let bxTimers = [];
 let bxScore = 0;          // běžící výhra v žetonech (může jít do minusu)
 let bxHits = 0;
 let bxStake = 0;
-let bxRoundT0 = 0;
-let bxRoundMs = 0;
+let bxSpawned = 0;
+let bxEnding = false;
 let bxMoles = [];         // {up, kind, val, hit, hideT}
 let bxBoardReady = false;
+let bxBoardVer = 0;
 
 function bxTimer(fn, ms){ bxTimers.push(setTimeout(()=>{ if(bxOpenNow) fn(); }, ms)); }
 function bxClearTimers(){ bxTimers.forEach(clearTimeout); bxTimers = []; }
@@ -7479,20 +7552,21 @@ function bxClearTimers(){ bxTimers.forEach(clearTimeout); bxTimers = []; }
 function openBouch(){
   bxOpenNow = true; bxFinalOpen = false; rouExOpen = false; bxBusy = false;
   bxNavSig = ''; bxRowSig = ''; bxHistSig = '';
-  bxScore = 0; bxHits = 0; bxStake = 0;
+  bxScore = 0; bxHits = 0; bxStake = 0; bxSpawned = 0; bxEnding = false;
   $('bxInner').classList.remove('busy');
   $('bxFinal').classList.remove('show');
   $('rlExWrap').classList.remove('show');
   $('bxWrap').classList.add('show');
   bxBuildBoard();
   bxPaintScore(false);
+  bxPaintProgress();
   renderBxUI(true); renderBxHist();
   tick(520,.07);
 }
 function closeBouch(){
   bxOpenNow = false; bxFinalOpen = false; rouExOpen = false;
   bxClearTimers();
-  bxBusy = false;
+  bxBusy = false; bxEnding = false;
   bxHideAll(true);
   $('bxInner').classList.remove('busy');
   $('bxFinal').classList.remove('show');
@@ -7504,17 +7578,26 @@ function closeBouch(){
 }
 
 function bxBuildBoard(){
-  if(bxBoardReady && $('bxBoard').children.length === BX_HOLES){
+  const board = $('bxBoard');
+  if(bxBoardReady && board && board.dataset.bxVer === String(bxBoardVer) && board.children.length === BX_HOLES){
     bxMoles = Array.from({length:BX_HOLES}, ()=>({up:false, kind:null, val:0, hit:false, hideT:0}));
     bxHideAll(true);
     return;
   }
-  $('bxBoard').innerHTML = Array.from({length:BX_HOLES}, (_,i)=>
+  bxBoardVer = 2;
+  board.innerHTML = Array.from({length:BX_HOLES}, (_,i)=>
     '<div class="bx-hole" data-bx-hole="' + i + '">'
-    + '<div class="bx-mole" id="bxMole' + i + '"><div class="bx-face"><b></b><small></small></div></div>'
+    + '<div class="bx-well">'
+    +   '<div class="bx-mole" id="bxMole' + i + '">'
+    +     '<div class="bx-face" id="bxFace' + i + '"></div>'
+    +     '<div class="bx-tag"><b></b><small></small></div>'
+    +   '</div>'
+    + '</div>'
     + '<div class="bx-pop" id="bxPop' + i + '"></div>'
+    + '<div class="bx-rim"></div>'
     + '<div class="bx-pit"></div>'
     + '</div>').join('');
+  board.dataset.bxVer = String(bxBoardVer);
   bxBoardReady = true;
   bxMoles = Array.from({length:BX_HOLES}, ()=>({up:false, kind:null, val:0, hit:false, hideT:0}));
 }
@@ -7530,7 +7613,7 @@ function bxHideAll(instant){
     else {
       el.classList.remove('up');
       el.classList.add('hit');
-      bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 200);
+      bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 180);
     }
   }
 }
@@ -7549,7 +7632,7 @@ function bxRollMole(band){
 }
 
 function bxFmtMole(kind, val, stake){
-  if(kind === 'bonus') return {big:'♠', small:fmt(Math.round(val * stake))};
+  if(kind === 'bonus') return {big:'+' + fmt(Math.round(val * stake)), small:'bonus'};
   if(kind === 'minus') return {big:'−×' + Math.abs(val), small:'pozor'};
   /* plus / jack */
   return {big:'×' + val, small: kind === 'jack' ? 'JACK' : 'bouchni'};
@@ -7567,9 +7650,11 @@ function bxShowMole(i, kind, val){
   el.classList.add(kind === 'jack' ? 'jack' : kind);
   const lab = bxFmtMole(kind, val, t.cost);
   const face = el.querySelector('.bx-face');
-  if(face){
-    const b = face.querySelector('b');
-    const s = face.querySelector('small');
+  if(face) face.innerHTML = tokHTML(t, true);
+  const tag = el.querySelector('.bx-tag');
+  if(tag){
+    const b = tag.querySelector('b');
+    const s = tag.querySelector('small');
     if(b) b.textContent = lab.big;
     if(s) s.textContent = lab.small;
   }
@@ -7581,7 +7666,10 @@ function bxShowMole(i, kind, val){
     if(!bxOpenNow || !m.up || m.hit) return;
     m.up = false;
     el.classList.remove('up');
-    bxTimer(()=>el.classList.remove('plus','minus','bonus','jack'), 160);
+    bxTimer(()=>{
+      el.classList.remove('plus','minus','bonus','jack');
+      if(bxEnding) bxMaybeFinish();
+    }, 120);
   }, band.upMs);
   return true;
 }
@@ -7592,18 +7680,49 @@ function bxCountUp(){
   return n;
 }
 
+function bxPaintProgress(){
+  const bar = $('bxTimerBar');
+  if(!bar) return;
+  const left = bxBusy ? Math.max(0, 1 - bxSpawned / BX_POPS) : 1;
+  bar.style.transition = bxBusy ? 'transform .22s ease-out' : 'none';
+  bar.style.transform = 'scaleX(' + left + ')';
+}
+
+function bxMaybeFinish(){
+  if(!bxBusy || !bxOpenNow || !bxEnding) return;
+  if(bxCountUp() === 0) bxEndRound();
+}
+
 function bxSpawnOne(){
-  if(!bxBusy || !bxOpenNow) return;
+  if(!bxBusy || !bxOpenNow || bxEnding) return;
   const band = BX_BANDS[bxBandOf(bxSel)];
-  if(Date.now() >= bxRoundT0 + bxRoundMs){ bxEndRound(); return; }
-  if(bxCountUp() < band.maxUp){
+  if(bxSpawned >= BX_POPS){
+    bxEnding = true;
+    bxPaintProgress();
+    bxPaintScore(true);
+    bxTimer(bxMaybeFinish, band.upMs + 40);
+    return;
+  }
+  let spawnedNow = 0;
+  const want = Math.min(band.burst || 1, BX_POPS - bxSpawned, band.maxUp - bxCountUp());
+  for(let n = 0; n < want; n++){
+    if(bxCountUp() >= band.maxUp) break;
     const free = [];
     for(let i = 0; i < BX_HOLES; i++) if(!bxMoles[i].up) free.push(i);
-    if(free.length){
-      const i = free[(Math.random() * free.length) | 0];
-      const roll = bxRollMole(band);
-      bxShowMole(i, roll.kind, roll.val);
+    if(!free.length) break;
+    const i = free[(Math.random() * free.length) | 0];
+    const roll = bxRollMole(band);
+    if(bxShowMole(i, roll.kind, roll.val)){
+      bxSpawned++;
+      spawnedNow++;
     }
+  }
+  if(spawnedNow){ bxPaintProgress(); bxPaintScore(true); }
+  if(bxSpawned >= BX_POPS){
+    bxEnding = true;
+    bxTimer(bxMaybeFinish, band.upMs + 40);
+    bxTimer(()=>{ if(bxBusy && bxEnding) bxEndRound(); }, band.upMs + 480);
+    return;
   }
   bxTimer(bxSpawnOne, bxGap(band));
 }
@@ -7615,23 +7734,16 @@ function bxPaintScore(playing){
   if(!playing && !bxBusy){
     el.className = 'bx-sc-val';
     setText(el, '0');
-    setText(sub, 'vyber žeton a bouchni Maxgreena');
+    setText(sub, 'vyber žeton · 20 vystrčení');
     return;
   }
   const v = Math.round(bxScore);
   el.className = 'bx-sc-val' + (v < 0 ? ' neg' : (v > 0 ? ' pos' : ''));
   setText(el, (v > 0 ? '+' : '') + fmt(v));
-  setText(sub, bxHits ? (bxHits + ' zásah' + (bxHits === 1 ? '' : (bxHits >= 2 && bxHits <= 4 ? 'y' : 'ů'))) : 'běží kolo…');
-}
-
-function bxStartTimerBar(ms){
-  const bar = $('bxTimerBar');
-  if(!bar) return;
-  bar.style.transition = 'none';
-  bar.style.transform = 'scaleX(1)';
-  void bar.offsetWidth;
-  bar.style.transition = 'transform ' + ms + 'ms linear';
-  bar.style.transform = 'scaleX(0)';
+  const hits = bxHits
+    ? (bxHits + ' zásah' + (bxHits === 1 ? '' : (bxHits >= 2 && bxHits <= 4 ? 'y' : 'ů')))
+    : 'bouchej!';
+  setText(sub, bxSpawned + '/' + BX_POPS + ' · ' + hits);
 }
 
 function bxStartRound(){
@@ -7645,11 +7757,8 @@ function bxStartRound(){
   S.tokens[t.id] = tokCnt(t.id) - 1;
   if(!(S.tokens[t.id] > 0)) delete S.tokens[t.id];
 
-  const band = BX_BANDS[bxBandOf(bxSel)];
-  bxBusy = true;
-  bxScore = 0; bxHits = 0; bxStake = t.cost;
-  bxRoundMs = band.roundMs;
-  bxRoundT0 = Date.now();
+  bxBusy = true; bxEnding = false;
+  bxScore = 0; bxHits = 0; bxStake = t.cost; bxSpawned = 0;
   bxClearTimers();
   bxHideAll(true);
   $('bxInner').classList.add('busy');
@@ -7657,12 +7766,11 @@ function bxStartRound(){
   bxFinalOpen = false;
   bxNavSig = ''; bxRowSig = '';
   bxPaintScore(true);
-  bxStartTimerBar(bxRoundMs);
+  bxPaintProgress();
   renderBxUI(); renderHeader();
   tick(640,.08);
-  /* první spawn hned, další ve smyčce */
-  bxTimer(bxSpawnOne, 180);
-  bxTimer(bxEndRound, bxRoundMs + 40);
+  /* první spawn skoro hned – tempo drží gap, ne pomalý start */
+  bxTimer(bxSpawnOne, 90);
 }
 
 function bxWhack(i){
@@ -7674,7 +7782,10 @@ function bxWhack(i){
   if(el){
     el.classList.remove('up');
     el.classList.add('hit');
-    bxTimer(()=>el.classList.remove('hit','plus','minus','bonus','jack'), 200);
+    bxTimer(()=>{
+      el.classList.remove('hit','plus','minus','bonus','jack');
+      if(bxEnding) bxMaybeFinish();
+    }, 160);
   }
 
   let delta = 0;
@@ -7710,11 +7821,12 @@ function bxWhack(i){
     void pop.offsetWidth;
     pop.classList.add('go');
   }
+  if(bxEnding) bxMaybeFinish();
 }
 
 function bxEndRound(){
   if(!bxBusy || !bxOpenNow) return;
-  bxBusy = false;
+  bxBusy = false; bxEnding = false;
   bxClearTimers();
   bxHideAll(false);
   $('bxInner').classList.remove('busy');
@@ -7750,9 +7862,9 @@ function bxEndRound(){
   if(won > 0 || mult >= 1.5) bxShowFinal(mult, won, stake, raw < 0);
 
   bxNavSig = ''; bxRowSig = '';
+  bxSpawned = 0;
   bxPaintScore(false);
-  const bar = $('bxTimerBar');
-  if(bar){ bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; }
+  bxPaintProgress();
   renderBxHist(); renderHeader(); renderBxUI(); checkAchs(); save(false);
 }
 
@@ -7874,8 +7986,8 @@ $('bxWrap').addEventListener('click', e=>{
     if(bxBusy) return;
     const band = BX_BANDS[bxBandOf(bxSel)];
     showModal('Bouchnu Maxgreena',
-      'Vsaď jeden žeton a bouchej Maxgreena v dírách. '
-      + 'Zelené násobky (×0,3–×1,5) a zlaté bonusy přičítají výhru, rudým se vyhni. '
+      'Vsaď jeden žeton – za kolo vystrčí přesně 20 žetonů z děr. '
+      + 'Bouchej zelené násobky a zlaté bonusy, rudým se vyhni. '
       + 'Teď hraješ tempo „' + band.name + '“ – vyšší žetony = rychlejší a drsnější stůl.');
     return;
   }
