@@ -2054,22 +2054,10 @@
     70%{opacity:1;transform:translate(-50%,-28px) scale(1.1)}
     100%{opacity:0;transform:translate(-50%,-44px) scale(1)}
   }
-  .bx-legend{
-    display:flex;flex-wrap:wrap;gap:5px;justify-content:center;flex:0 0 auto;
-    font-family:var(--fun);font-size:10px;font-weight:700;color:rgba(210,255,230,.7);
-  }
-  .bx-legend span{
-    padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.12);
-    background:rgba(0,0,0,.25);
-  }
-  .bx-legend .lg-p{color:#9dffc0;border-color:rgba(120,230,170,.35)}
-  .bx-legend .lg-m{color:#ff9a9a;border-color:rgba(255,120,120,.35)}
-  .bx-legend .lg-b{color:#ffe29a;border-color:rgba(255,210,100,.35)}
   .bx-betrow{flex:0 0 auto}
 
   .bx-inner.busy .rl-tray,
   .bx-inner.busy .rl-bottom{display:none}
-  .bx-inner.busy .bx-legend{display:none}
   .bx-inner.busy .bx-betrow{display:none}
   .bx-inner.busy .bx-board{
     width:min(100cqw, 100cqh, 480px);
@@ -2809,11 +2797,6 @@
       <div class="bx-timer" id="bxTimer"><i id="bxTimerBar"></i></div>
       <div class="bx-arena">
         <div class="bx-board" id="bxBoard"></div>
-      </div>
-      <div class="bx-legend" id="bxLegend">
-        <span class="lg-p">+ násobek</span>
-        <span class="lg-m">− vyhni se</span>
-        <span class="lg-b">bonus žetony</span>
       </div>
       <div class="cf-betrow bx-betrow" id="bxBetRow"></div>
     </div>
