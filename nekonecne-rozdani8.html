@@ -1915,18 +1915,19 @@
     box-shadow:0 0 10px rgba(180,255,80,.4);
   }
 
-  /* stejná výška arény v klidu i ve hře – spodní lišty jen zprůhlední, plocha neposkočí */
+  /* plocha vždy nahoře pod skóre – při skrytí ovladačů se neposune dolů */
   .bx-arena{
     flex:1 1 0;min-height:0;width:100%;
-    display:flex;align-items:center;justify-content:center;
-    container-type:size;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding-top:4px;container-type:size;
   }
   .bx-board{
-    width:min(100cqw, 100cqh, 420px);
+    width:min(100cqw, 100cqh, 400px);
     aspect-ratio:1;height:auto;max-width:100%;max-height:100%;
-    position:relative;flex:0 0 auto;
+    position:relative;flex:0 0 auto;overflow:visible;
     display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
-    gap:clamp(6px,1.8cqw,12px);padding:clamp(10px,2.6cqw,16px);
+    gap:clamp(8px,2.2cqw,14px);
+    padding:clamp(22px,5.5cqw,30px) clamp(12px,3cqw,18px) clamp(12px,3cqw,18px);
     border-radius:20px;
     background:
       radial-gradient(ellipse at 50% 18%, rgba(160,240,120,.26), transparent 52%),
@@ -1954,7 +1955,7 @@
   }
   .bx-hole:active{filter:brightness(1.12)}
   .bx-hole.smash::after{
-    content:"";position:absolute;left:18%;right:18%;top:10%;bottom:34%;border-radius:50%;
+    content:"";position:absolute;left:16%;right:16%;top:4%;bottom:40%;border-radius:50%;
     pointer-events:none;z-index:5;
     background:radial-gradient(circle, rgba(232,255,154,.55) 0%, transparent 70%);
     animation:bxSmash .22s ease-out forwards;
@@ -1963,14 +1964,13 @@
     0%{opacity:1;transform:scale(.55)}
     100%{opacity:0;transform:scale(1.35)}
   }
-  /* studna sahá skoro k okraji buňky – žeton má prostor a není uříznutý nahoře */
+  /* studna schovává žeton při pádu; vyskočený kruh je celý nad okrajem díry */
   .bx-well{
-    position:absolute;left:6%;right:6%;top:0;bottom:26%;
-    overflow:hidden;z-index:2;pointer-events:none;
-    border-radius:50% 50% 42% 42% / 38% 38% 48% 48%;
+    position:absolute;left:12%;right:12%;top:0;bottom:34%;
+    overflow:hidden;z-index:3;pointer-events:none;
   }
   .bx-rim{
-    position:absolute;left:4%;right:4%;bottom:0;height:48%;
+    position:absolute;left:6%;right:6%;bottom:2%;height:38%;
     border-radius:50%;pointer-events:none;z-index:1;
     background:
       radial-gradient(ellipse at 50% 28%, #e0b86a 0%, #a07030 36%, #5c3814 70%, #2a1808 100%);
@@ -1980,7 +1980,7 @@
       inset 0 1px 0 rgba(255,240,200,.4);
   }
   .bx-pit{
-    position:absolute;left:14%;right:14%;bottom:6%;height:36%;
+    position:absolute;left:16%;right:16%;bottom:7%;height:28%;
     border-radius:50%;z-index:1;pointer-events:none;
     background:
       radial-gradient(circle at 50% 28%, #1a1410 0%, #0a0806 55%, #000 100%);
@@ -1990,17 +1990,17 @@
       0 1px 0 rgba(220,180,100,.22);
   }
   .bx-mole{
-    position:absolute;left:50%;bottom:4%;width:78%;aspect-ratio:1;
-    margin-left:-39%;transform:translateY(118%) scale(.86);
+    position:absolute;left:50%;bottom:20%;width:60%;aspect-ratio:1;
+    margin-left:-30%;transform:translateY(140%) scale(.86);
     opacity:0;pointer-events:none;z-index:2;
     transition:transform .1s cubic-bezier(.15,1.5,.35,1), opacity .07s ease;
-    filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));
   }
   .bx-mole.up{
     transform:translateY(0) scale(1);opacity:1;
   }
   .bx-mole.hit{
-    transform:translateY(42%) scale(.56) rotate(-26deg);opacity:0;
+    transform:translateY(75%) scale(.56) rotate(-26deg);opacity:0;
     transition:transform .13s ease-in, opacity .13s ease-in;
   }
   .bx-mole .bx-face{
@@ -2011,8 +2011,8 @@
     width:100%;height:100%;margin:0;font-size:clamp(18px,5.8cqw,28px);
     box-shadow:
       0 0 0 3px var(--ring, rgba(255,255,255,.4)),
-      0 0 14px rgba(160,255,140,.35),
-      0 7px 14px rgba(0,0,0,.5),
+      0 0 10px rgba(160,255,140,.28),
+      0 5px 10px rgba(0,0,0,.45),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
   /* hodnota uprostřed žetonu – žádné dolní popisky typu */
@@ -2039,8 +2039,8 @@
   .bx-mole.bonus .bx-face .tok{
     box-shadow:
       0 0 0 3px var(--ring),
-      0 0 18px rgba(255,210,80,.5),
-      0 7px 14px rgba(0,0,0,.5),
+      0 0 12px rgba(255,210,80,.42),
+      0 5px 10px rgba(0,0,0,.45),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
   .bx-mole.bonus .bx-tag{background:rgba(42,30,6,.94);border-color:rgba(255,213,106,.7)}
@@ -2071,12 +2071,11 @@
   }
   .bx-betrow{flex:0 0 auto}
 
-  /* ve hře ovladače zmizí, ale pořád drží místo – žádný skok plochy dolů */
+  /* ovladače pryč, plocha kotvená nahoře – žádný skok dolů; deska může dorůst dolů */
   .bx-inner.busy .rl-tray,
   .bx-inner.busy .rl-bottom,
-  .bx-inner.busy .bx-betrow{
-    visibility:hidden;pointer-events:none;user-select:none;
-  }
+  .bx-inner.busy .bx-betrow{display:none}
+  .bx-inner.busy .bx-board{width:min(100cqw, 100cqh, 460px)}
   .bx-inner.busy .bx-arena{cursor:crosshair}
 
   .bx-final{background:radial-gradient(ellipse at 50% 42%, rgba(28,90,48,.95), rgba(6,22,12,.97) 72%)}
