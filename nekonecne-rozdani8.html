@@ -1718,7 +1718,7 @@
   }
 
   /* ---------- horní lišta výsledků ---------- */
-  .pk-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:20px}
+  .pk-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:18px}
   .pk-hist i{
     padding:2px 7px;border-radius:10px;font-style:normal;
     font-family:var(--fun);font-size:9.5px;font-weight:800;color:#2a1550;
@@ -1728,60 +1728,71 @@
   .pk-hist i.zero{background:linear-gradient(180deg,#5a5470,#33304a);color:rgba(255,255,255,.5)}
   .pk-hist i.big{background:linear-gradient(180deg,#fff0b8,#f0b537);color:#4a2c00}
 
-  .pk-hint{
-    text-align:center;min-height:18px;
-    font-size:clamp(11px,3.4vw,13.5px);font-weight:800;letter-spacing:.03em;
-    color:#cdb8ff;text-shadow:0 2px 9px rgba(0,0,0,.7);
-  }
-  .pk-hint b{color:#fff}
-  .pk-hint b.win{color:#8fffc4}
-  .pk-hint b.lose{color:#ff9fb5}
-
   /* ---------- hrací deska ---------- */
   .pk-board{width:100%;max-width:430px;margin:0 auto;position:relative}
   .pk-hot{
     text-align:center;font-family:var(--fun);font-size:11px;letter-spacing:.14em;
     color:#ffe6a4;margin-bottom:3px;text-shadow:0 0 12px rgba(255,190,60,.7);
-    animation:pkHot .9s ease-in-out infinite alternate;
+    animation:pkHot .9s ease-in-out infinite alternate;min-height:14px;
   }
   @keyframes pkHot{from{opacity:.55}to{opacity:1}}
 
-  .pk-drops{position:relative;margin-bottom:14px}
+  .pk-drops{position:relative;margin-bottom:4px}
   .pk-lanes{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
   .pk-drop{
-    height:24px;border-radius:9px 9px 5px 5px;cursor:pointer;
-    background:rgba(255,255,255,.05);border:1px solid rgba(190,160,255,.22);
+    height:22px;border-radius:9px 9px 4px 4px;cursor:pointer;
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(190,160,255,.22);
+    transition:background .12s ease, border-color .12s ease, filter .1s ease;
   }
-  .pk-drop:active{filter:brightness(1.5)}
+  .pk-drop:active{filter:brightness(1.45)}
+  .pk-drop.on{
+    background:linear-gradient(180deg,rgba(230,200,255,.28),rgba(150,110,255,.12));
+    border-color:rgba(230,200,255,.7);
+  }
   /* šipka, která sama jezdí sem tam nad žlábky – klik ji zastaví a pustí žeton */
   .pk-aimmark{
-    position:absolute;top:100%;left:0;width:calc(100% / 9);margin-top:2px;
-    text-align:center;font-size:14px;line-height:1;color:#fff;
-    text-shadow:0 0 8px rgba(200,160,255,.9);pointer-events:none;
+    position:absolute;top:100%;left:0;width:calc(100% / 9);margin-top:1px;
+    text-align:center;font-size:13px;line-height:1;color:#fff;
+    text-shadow:0 0 10px rgba(200,160,255,.95);pointer-events:none;
     transform:translateX(0);will-change:transform;
   }
-  .pk-aimmark.paused{animation:pkArwPulse .5s ease-in-out infinite alternate}
-  @keyframes pkArwPulse{from{opacity:.6}to{opacity:1}}
+  .pk-aimmark.run{animation:pkArwPulse .55s ease-in-out infinite alternate}
+  @keyframes pkArwPulse{from{opacity:.55}to{opacity:1}}
 
   .pk-field{
-    position:relative;width:100%;height:clamp(200px,38vh,310px);
+    position:relative;width:100%;height:clamp(220px,40vh,330px);
     border-radius:14px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.3));
-    border:1px solid rgba(190,160,255,.16);
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.34)),
+      repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/9 - .5px), rgba(190,160,255,.05) calc(100%/9 - .5px), rgba(190,160,255,.05) calc(100%/9));
+    border:1px solid rgba(190,160,255,.18);
+    box-shadow:inset 0 0 28px rgba(40,20,80,.35);
+  }
+  .pk-rails{
+    position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:linear-gradient(90deg,rgba(8,4,22,.55),transparent 7%,transparent 93%,rgba(8,4,22,.55));
   }
   .pk-peg{
-    position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
     background:radial-gradient(circle at 32% 28%,#fff,#9c8ad0 58%,#4b3b7d);
     box-shadow:0 0 4px rgba(170,140,255,.45);
-    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    z-index:2;
   }
   .pk-peg.hit{
     background:radial-gradient(circle at 32% 28%,#fff,#ffe9a8 55%,#c08d1e);
-    box-shadow:0 0 11px rgba(255,220,140,.95);transform:scale(1.6);
+    box-shadow:0 0 12px rgba(255,220,140,.95);
+    animation:pkPegHit .22s ease-out;
+  }
+  @keyframes pkPegHit{
+    0%{transform:scale(.9)}
+    40%{transform:scale(1.85)}
+    100%{transform:scale(1)}
   }
   .pk-chip{
     position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;
-    display:none;z-index:3;filter:drop-shadow(0 3px 7px rgba(0,0,0,.6));
+    display:none;z-index:4;filter:drop-shadow(0 3px 7px rgba(0,0,0,.6));
+    will-change:transform;
   }
   .pk-chip.go{display:block}
   .pk-chip .tok{width:26px;height:26px;margin:0;font-size:12px}
@@ -1792,7 +1803,7 @@
     border-radius:7px;padding:4px 1px 5px;text-align:center;overflow:hidden;
     border:1px solid rgba(255,255,255,.14);
     background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.25));
-    transition:transform .16s ease, box-shadow .2s ease;
+    transition:transform .18s cubic-bezier(.2,1.4,.4,1), box-shadow .2s ease;
   }
   .pk-slot b{
     display:block;font-family:var(--fun);font-size:clamp(10px,2.9vw,13px);
@@ -1811,8 +1822,14 @@
     background:linear-gradient(180deg,#d94b8c,#5c1038);border-color:#ffc6e2;
     box-shadow:0 0 12px rgba(255,110,180,.45);
   }
-  .pk-slot.hit{transform:translateY(-4px) scale(1.06);box-shadow:0 0 0 2px #fff,0 6px 18px rgba(0,0,0,.5)}
-  .pk-slot.hit.dead{box-shadow:0 0 0 2px rgba(255,140,160,.8),0 6px 18px rgba(0,0,0,.5)}
+  .pk-slot.hit{transform:translateY(-5px) scale(1.07);box-shadow:0 0 0 2px #fff,0 8px 20px rgba(0,0,0,.55)}
+  .pk-slot.hit.dead{box-shadow:0 0 0 2px rgba(255,140,160,.8),0 8px 20px rgba(0,0,0,.55)}
+  .pk-slot.catch{animation:pkCatch .42s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pkCatch{
+    0%{transform:translateY(0) scale(1)}
+    35%{transform:translateY(-8px) scale(1.12)}
+    100%{transform:translateY(-5px) scale(1.07)}
+  }
 
   .pk-inner.busy .pk-drops,
   .pk-inner.busy .rl-tray,
@@ -2476,7 +2493,6 @@
     </div>
     <div class="pk-mid" id="pkMid">
       <div class="pk-hist" id="pkHist"></div>
-      <div class="pk-hint" id="pkHint"></div>
       <div class="pk-board" id="pkBoard">
         <div class="pk-hot" id="pkHot"></div>
         <div class="pk-drops" id="pkDrops">
@@ -2484,6 +2500,7 @@
           <div class="pk-aimmark" id="pkAimMark">▼</div>
         </div>
         <div class="pk-field" id="pkField">
+          <div class="pk-rails"></div>
           <div class="pk-chip" id="pkChip"></div>
         </div>
         <div class="pk-slots" id="pkSlots"></div>
@@ -6569,8 +6586,10 @@ setInterval(()=>{
 const PK_SLOTS = 9;
 const PK_ROWS  = 12;
 const PK_PMAX  = 2 * (PK_SLOTS - 1);
-/* žeton se do hrací plochy nehodí přesně – trochu se od horních tyček odrazí */
-const PK_JIT = [[-4,.08],[-2,.2],[0,.44],[2,.2],[4,.08]];
+/* mírný vstupní odskok (sudé jednotky = stejná parita jako tyčky) */
+const PK_JIT = [[-2,.15],[0,.70],[2,.15]];
+const PK_SEG = 7;          // vzorků oblouku mezi tyčkami
+const PK_AIM_MS = 1850;    // šipka z kraje na kraj
 
 /* tabulky výplat: násobek vsazeného žetonu. Pro každou třídu žetonu jiné.
    0 = nevýherní chlíveček. Poslední řádek je vzácné „žhavé kolo“. */
@@ -6594,12 +6613,13 @@ let pkSel = 0;             // vybraná třída žetonu
 let pkAim = 4;             // kudy se právě pouští
 let pkAimAnim = null;      // requestAnimationFrame id jezdící šipky
 let pkAimT0 = 0;           // čas startu jízdy
-const PK_AIM_MS = 1700;    // za jak dlouho projede šipka z kraje na kraj
+let pkAimX = .5;           // plynulá pozice šipky 0…1
 let pkTab = [];            // 9 násobků, index = chlíveček
 let pkHotRound = false;
 let pkBusy = false, pkOpenNow = false, pkFinalOpen = false;
-let pkNavSig = '', pkRowSig = '', pkTabSig = '', pkHintSig = '';
+let pkNavSig = '', pkRowSig = '', pkTabSig = '';
 let pkTimers = [];
+let pkChipAnim = null;
 
 function pkTimer(fn, ms){ pkTimers.push(setTimeout(()=>{ if(pkOpenNow) fn(); }, ms)); }
 function pkClearTimers(){ pkTimers.forEach(clearTimeout); pkTimers = []; }
@@ -6608,7 +6628,7 @@ function pkSlotEls(){ return Array.from(document.querySelectorAll('#pkSlots .pk-
 /* ---------- otevření / zavření ---------- */
 function openPlinko(){
   pkOpenNow = true; pkFinalOpen = false; rouExOpen = false; pkBusy = false;
-  pkNavSig = ''; pkRowSig = ''; pkTabSig = ''; pkHintSig = '';
+  pkNavSig = ''; pkRowSig = ''; pkTabSig = '';
   $('pkInner').classList.remove('busy');
   $('pkFinal').classList.remove('show');
   $('rlExWrap').classList.remove('show');
@@ -6616,7 +6636,6 @@ function openPlinko(){
   pkBuildBoard();
   pkNewTable();
   renderPkUI(true); renderPkHist();
-  pkHint('Šipka nahoře jezdí sama – <b>klepni</b>, až bude, kde chceš, a žeton se pustí');
   pkStartAim();
   tick(520,.07);
 }
@@ -6624,6 +6643,9 @@ function closePlinko(){
   pkOpenNow = false; pkFinalOpen = false; rouExOpen = false;
   pkStopAim();
   pkClearTimers();
+  if(pkChipAnim){ try{ pkChipAnim.cancel(); }catch(e){} pkChipAnim = null; }
+  const chip = $('pkChip');
+  if(chip){ chip.classList.remove('go'); chip.style.transform = ''; }
   $('pkInner').classList.remove('busy');
   $('pkFinal').classList.remove('show');
   $('rlExWrap').classList.remove('show');
@@ -6641,14 +6663,16 @@ function pkBuildBoard(){
     const even = r % 2 === 0;
     for(let p = (even ? 0 : 1); p <= PK_PMAX; p += 2){
       const x = (p/2 + .5) / PK_SLOTS * 100;
-      const y = (r + .7) / (PK_ROWS + .6) * 100;
+      const y = (r + .75) / (PK_ROWS + .85) * 100;
       pegs += '<i class="pk-peg" data-pg="' + r + '_' + p + '" '
            +  'style="left:' + x.toFixed(3) + '%;top:' + y.toFixed(3) + '%"></i>';
     }
   }
   const field = $('pkField');
   field.querySelectorAll('.pk-peg').forEach(el => el.remove());
-  field.insertAdjacentHTML('afterbegin', pegs);
+  const rails = field.querySelector('.pk-rails');
+  if(rails) rails.insertAdjacentHTML('afterend', pegs);
+  else field.insertAdjacentHTML('afterbegin', pegs);
 }
 
 /* ---------- tabulka výplat pro tohle kolo ---------- */
@@ -6694,28 +6718,42 @@ function pkAimCompute(now){
   if(!pkAimT0) pkAimT0 = now;
   const t = (now - pkAimT0) % (PK_AIM_MS * 2);
   const ph = t / PK_AIM_MS;
-  const x = ph <= 1 ? ph : 2 - ph;             // pinkponk 0 → 1 → 0
+  /* cosinusový pohyb – na krajích zpomalí, uprostřed jede */
+  const lin = ph <= 1 ? ph : 2 - ph;
+  const x = .5 - .5 * Math.cos(lin * Math.PI);
   const idx = Math.min(PK_SLOTS - 1, Math.round(x * (PK_SLOTS - 1)));
   return {x, idx};
+}
+function pkPaintAim(x, idx){
+  pkAim = idx; pkAimX = x;
+  const mark = $('pkAimMark');
+  if(mark){
+    const px = pkMarkX(x);
+    mark.style.setProperty('--pkx', px + 'px');
+    mark.style.transform = 'translateX(' + px + 'px)';
+  }
+  document.querySelectorAll('#pkLanes .pk-drop').forEach((el,i)=>{
+    el.classList.toggle('on', i === idx);
+  });
 }
 function pkAimLoop(ts){
   if(!pkOpenNow || pkBusy){ pkAimAnim = null; return; }
   const {x, idx} = pkAimCompute(ts);
-  pkAim = idx;
-  const mark = $('pkAimMark');
-  if(mark) mark.style.transform = 'translateX(' + pkMarkX(x) + 'px)';
+  pkPaintAim(x, idx);
   pkAimAnim = requestAnimationFrame(pkAimLoop);
 }
 function pkStartAim(){
-  pkAimT0 = 0;
+  /* navážeme se na poslední pozici šipky, ať po dopadu necouvá na kraj */
+  const lin = Math.acos(1 - 2 * Math.min(1, Math.max(0, pkAimX))) / Math.PI;
+  pkAimT0 = performance.now() - lin * PK_AIM_MS;
   const mark = $('pkAimMark');
-  if(mark) mark.classList.add('paused');
+  if(mark) mark.classList.add('run');
   if(!pkAimAnim) pkAimAnim = requestAnimationFrame(pkAimLoop);
 }
 function pkStopAim(){
   if(pkAimAnim){ cancelAnimationFrame(pkAimAnim); pkAimAnim = null; }
   const mark = $('pkAimMark');
-  if(mark) mark.classList.remove('paused');
+  if(mark) mark.classList.remove('run');
 }
 /* spustí žeton přesně tam, kde je šipka právě teď */
 function pkLaunch(){
@@ -6727,11 +6765,6 @@ function renderPkHist(){
   setHTML($('pkHist'), S.pk.hist.slice(0, 7).map(m =>
     '<i class="' + (m <= 0 ? 'zero' : (m >= 4 ? 'big' : '')) + '">'
     + (m > 0 ? '×' + m : '×0') + '</i>').join(''));
-}
-function pkHint(html){
-  if(html === pkHintSig) return;
-  pkHintSig = html;
-  setHTML($('pkHint'), html);
 }
 
 /* ---------- ovládací lišta ---------- */
@@ -6785,25 +6818,48 @@ function renderPkUI(full){
   }
 }
 
-/* ---------- dráha žetonu ---------- */
+/* ---------- dráha žetonu (Galton + směry odrazů) ---------- */
 function pkPath(drop){
   let acc = 0, j = 0, r = Math.random();
   for(const [dj,w] of PK_JIT){ acc += w; if(r <= acc){ j = dj; break; } }
   const start = Math.max(0, Math.min(PK_PMAX, 2 * drop + j));
   let p = start;
   const path = [];
+  const dirs = [];
+  const mid = PK_PMAX / 2;
   for(let i = 0; i < PK_ROWS; i++){
     let d = Math.random() < .5 ? -1 : 1;
-    if(p <= 0) d = 1; else if(p >= PK_PMAX) d = -1;
-    p += d; path.push(p);
+    if(p <= 0) d = 1;
+    else if(p >= PK_PMAX) d = -1;
+    else if(Math.random() < .07) d = p < mid ? 1 : -1;   // drobný tah ke středu
+    p += d;
+    path.push(p);
+    dirs.push(d);
   }
-  return {start, path};
+  return {start, path, dirs};
 }
 function pkFlashPeg(r, p){
   const el = document.querySelector('#pkField [data-pg="' + r + '_' + p + '"]');
   if(!el) return;
+  el.classList.remove('hit'); void el.offsetWidth;
   el.classList.add('hit');
-  setTimeout(()=>el.classList.remove('hit'), 240);
+  setTimeout(()=>el.classList.remove('hit'), 220);
+}
+
+/* vzorkování oblouku mezi dvěma tyčkami – gravitace + odraz do strany */
+function pkArcSamples(ax, ay, bx, by, dir, rot0){
+  const out = [];
+  for(let s = 1; s <= PK_SEG; s++){
+    const t = s / PK_SEG;
+    const easeY = t * t;                         // zrychlení dolů
+    const easeX = 1 - Math.pow(1 - t, 1.65);     // odraz do strany hned po tyčce
+    const kick = Math.sin(t * Math.PI) * (-5.5); // drobný nadskok po odrazu
+    const x = ax + (bx - ax) * easeX + dir * Math.sin(t * Math.PI) * 1.6;
+    const y = ay + (by - ay) * easeY + kick;
+    const rot = rot0 + dir * (18 + t * 26);
+    out.push({x, y, rot, t});
+  }
+  return out;
 }
 
 /* ---------- pusť žeton ---------- */
@@ -6820,49 +6876,91 @@ function pkDropAt(idx){
 
   pkAim = idx; pkBusy = true;
   pkStopAim();
-  pkSlotEls().forEach(el => el.classList.remove('hit'));
+  pkPaintAim(idx / (PK_SLOTS - 1), idx);
+  pkSlotEls().forEach(el => el.classList.remove('hit', 'catch'));
   $('pkInner').classList.add('busy');
-  pkHint('Padá…');
   pkNavSig = ''; pkRowSig = '';
   renderPkUI(true); renderHeader();
   tick(560,.07);
 
   const field = $('pkField'), chip = $('pkChip');
   const W = field.clientWidth, H = field.clientHeight;
-  const cell = W / PK_SLOTS, rowH = H / (PK_ROWS + .6);
-  const xOf = p => (p/2 + .5) * cell;
-  const {start, path} = pkPath(idx);
+  const cell = W / PK_SLOTS;
+  const yScale = H / (PK_ROWS + .85);
+  const xOf = p => (p / 2 + .5) * cell;
+  const yOf = r => (r + .75) * yScale;
+  const {start, path, dirs} = pkPath(idx);
 
-  const pts = [{x:xOf(start), y:-20}];
-  for(let r = 0; r < PK_ROWS; r++) pts.push({x:xOf(path[r]), y:(r + .7) * rowH + rowH * .45});
+  /* zásahy tyček: na řádku r sedí žeton přímo na tyčce, od které se odráží */
+  const hits = [];
+  for(let r = 0; r < PK_ROWS; r++) hits.push(r === 0 ? start : path[r - 1]);
   const slot = path[PK_ROWS - 1] / 2;
-  pts.push({x:(slot + .5) * cell, y:H + 16});
+  const aimX = (idx + .5) * cell;
 
-  const y0 = pts[0].y, y1 = pts[pts.length - 1].y;
-  const offs = pts.map(p => Math.sqrt(Math.max(0, (p.y - y0) / (y1 - y0))));
-  const DUR = 1520;
+  const samples = [];
+  const pegTimes = [];
+  let rot = 0;
+  samples.push({x:aimX, y:-22, rot:0});
+
+  /* vstup: z mířidla na první tyčku */
+  const first = pkArcSamples(aimX, -22, xOf(hits[0]), yOf(0), hits[0] >= 2 * idx ? 1 : -1, rot);
+  first.forEach(s => samples.push(s));
+  rot = first[first.length - 1].rot;
+  pegTimes.push(samples.length - 1);
+
+  for(let r = 0; r < PK_ROWS - 1; r++){
+    const ax = xOf(hits[r]), ay = yOf(r);
+    const bx = xOf(hits[r + 1]), by = yOf(r + 1);
+    const arc = pkArcSamples(ax, ay, bx, by, dirs[r], rot);
+    arc.forEach(s => samples.push(s));
+    rot = arc[arc.length - 1].rot;
+    pegTimes.push(samples.length - 1);
+  }
+
+  /* výjezd z poslední tyčky do chlívečku + drobné dosednutí */
+  const lastDir = dirs[PK_ROWS - 1];
+  const slotX = (slot + .5) * cell;
+  const lastY = yOf(PK_ROWS - 1);
+  const exit = pkArcSamples(xOf(hits[PK_ROWS - 1]), lastY, slotX, H + 10, lastDir, rot);
+  exit.forEach(s => samples.push(s));
+  samples.push({x:slotX, y:H + 4, rot: exit[exit.length - 1].rot + lastDir * 8});
+  samples.push({x:slotX, y:H + 14, rot: exit[exit.length - 1].rot + lastDir * 12});
+
+  /* časování: horní část pomalejší nájezd, pak pád zrychluje */
+  const n = samples.length;
+  const raw = samples.map((s,i)=>{
+    const u = i / (n - 1);
+    return .12 * u + .88 * Math.pow(u, 1.35);
+  });
+  const offs = raw.map(v => Math.min(1, Math.max(0, v)));
+  offs[0] = 0; offs[n - 1] = 1;
+  const DUR = 1680 + Math.min(220, Math.abs(slot - idx) * 28);
 
   chip.innerHTML = tokHTML(t, true);
   chip.classList.add('go');
-  const kf = pts.map((p,i)=>({
-    transform:'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px) rotate(' + (i * 43) + 'deg)',
-    offset: Math.min(1, Math.max(i === 0 ? 0 : .0001, offs[i]))
+  if(pkChipAnim){ try{ pkChipAnim.cancel(); }catch(e){} pkChipAnim = null; }
+
+  const kf = samples.map((s,i)=>({
+    transform:'translate(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px) rotate(' + s.rot.toFixed(1) + 'deg)',
+    offset: offs[i]
   }));
   chip.style.transform = kf[0].transform;
-  try{ chip.animate(kf, {duration:DUR, easing:'linear', fill:'both'}); }
-  catch(e){ chip.style.transform = kf[kf.length-1].transform; }
+  try{ pkChipAnim = chip.animate(kf, {duration:DUR, easing:'linear', fill:'forwards'}); }
+  catch(e){ chip.style.transform = kf[kf.length - 1].transform; }
 
   for(let r = 0; r < PK_ROWS; r++){
-    const pp = r === 0 ? start : path[r-1];
-    pkTimer(()=>{ pkFlashPeg(r, pp); tick(480 + Math.random()*340, .03); }, offs[r+1] * DUR * .95);
+    const ti = pegTimes[r];
+    const when = offs[ti] * DUR;
+    pkTimer(()=>{ pkFlashPeg(r, hits[r]); tick(420 + Math.random() * 280, .025); }, when);
   }
-  pkTimer(()=>pkLand(t, slot), DUR + 30);
+  pkTimer(()=>pkLand(t, slot), DUR + 40);
 }
 
 /* ---------- dopad ---------- */
 function pkLand(t, slot){
   const chip = $('pkChip');
   chip.classList.remove('go');
+  if(pkChipAnim){ try{ pkChipAnim.cancel(); }catch(e){} pkChipAnim = null; }
 
   const mult = pkTab[slot] || 0;
   const stake = t.cost;
@@ -6875,7 +6973,7 @@ function pkLand(t, slot){
   if(won > S.pk.best) S.pk.best = won;
 
   const el = pkSlotEls()[slot];
-  if(el) el.classList.add('hit');
+  if(el){ el.classList.add('hit', 'catch'); }
 
   if(mult >= 4){
     pkFlash('#ffd9f0');
@@ -6892,9 +6990,8 @@ function pkLand(t, slot){
     tick(200,.07);
   }
 
-  pkHint(won > 0
-    ? 'Chlíveček ×' + mult + ' → <b class="win">+' + fmt(won) + '</b>'
-    : 'Prázdný chlíveček → <b class="lose">−' + fmt(stake) + '</b>');
+  if(won > 0) toast((mult >= 4 ? '★ ' : '') + '×' + mult + '  +' + fmt(won));
+  else toast('×0  −' + fmt(stake));
 
   if(mult >= 2) pkShowFinal(mult, won, stake);
 
@@ -6905,14 +7002,11 @@ function pkLand(t, slot){
   pkTimer(()=>{
     pkBusy = false;
     $('pkInner').classList.remove('busy');
-    if(el) el.classList.remove('hit');
+    if(el) el.classList.remove('hit', 'catch');
     pkNewTable();
-    pkHint(pkHotRound
-      ? 'Nové kolo – <b>žhavá tabulka!</b> mrkni na chlívečky'
-      : 'Nové kolo – chlívečky se přerovnaly');
     renderPkUI(true);
     pkStartAim();
-  }, 1250);
+  }, 1100);
 }
 
 function pkFlash(color){
