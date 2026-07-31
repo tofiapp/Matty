@@ -3253,6 +3253,13 @@ const nextMile = n => n >= MAXLVL ? 0 : (Math.floor(n / MILE) + 1) * MILE;
 function bulkCost(b, k){
   return Math.ceil(b.base * Math.pow(1.15, bCount(b.id)) * (Math.pow(1.15,k)-1) / 0.15);
 }
+/* o kolik celkem stoupne produkce po koupi k úrovní – včetně skoku přes milník ×2 */
+function bulkGain(b, k){
+  if(k < 1) return 0;
+  const n0 = bCount(b.id);
+  const n1 = n0 + k;
+  return b.fps * (n1 * bMile(n1) - n0 * bMile(n0)) * valMult();
+}
 function maxAfford(b){
   let k = 0;
   const lim = bLeft(b);
@@ -7310,14 +7317,19 @@ function renderHelpers(body){
     const cost = bulkCost(b, k);
     const afford = !maxed && S.chips >= cost;
     const mult = bMile(owned);
-    // milníky se hlásí toastem při dosažení, v řádku je jen ×N odznak
-    const perSec = b.fps * mult * valMult();
+    // u ×10 / MAX ukaž celkový nárůst za celý nákup, ne jen za 1 úroveň
+    const perSec = maxed
+      ? b.fps * owned * mult * valMult()
+      : bulkGain(b, k);
+    const desc = maxed
+      ? fmt(perSec) + ' za sekundu'
+      : '+' + fmt(perSec) + ' za sekundu' + (k > 1 ? ' · ×' + k : '');
     return '<div class="item '+(afford?'afford':'')+(maxed?' maxed':'')+'" data-buy-b="'+b.id+'">'
       +'<div class="icon">'+b.icon+'</div>'
       +'<div class="info"><div class="name">'+b.name
         +(owned?'<span class="cnt">úr. '+owned+'/'+MAXLVL+'</span>':'')
         +(mult>1?'<span class="cnt mile">×'+mult+'</span>':'')+'</div>'
-      +'<div class="desc">+'+fmt(perSec)+' za sekundu</div></div>'
+      +'<div class="desc">'+desc+'</div></div>'
       +'<div class="cost">'+(maxed?'MAX':(k>1?'×'+k+'<br>':'')+fmt(cost))+'</div></div>';
   }).join('');
   body.innerHTML = html || '<div class="prestige-box"><p>Otáčej karty a získej první žetony…</p></div>';
