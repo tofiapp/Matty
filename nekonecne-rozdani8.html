@@ -1876,8 +1876,8 @@
   .bx-inner .rl-spin.off{color:#8aa896;background:#24382c;border-color:rgba(255,255,255,.14)}
   .bx-mid{
     flex:1 1 0;min-height:0;overflow:hidden;
-    padding:2px 10px 6px;
-    display:flex;flex-direction:column;justify-content:stretch;gap:5px;
+    padding:2px 10px 4px;
+    display:flex;flex-direction:column;justify-content:stretch;gap:4px;
   }
   .bx-hist{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:16px;flex:0 0 auto}
   .bx-hist i{
@@ -1915,21 +1915,21 @@
     box-shadow:0 0 10px rgba(180,255,80,.4);
   }
 
+  /* stejná výška arény v klidu i ve hře – spodní lišty jen zprůhlední, plocha neposkočí */
   .bx-arena{
     flex:1 1 0;min-height:0;width:100%;
     display:flex;align-items:center;justify-content:center;
     container-type:size;
   }
   .bx-board{
-    width:min(100%, 440px);
-    width:min(100cqw, 100cqh, 440px);
+    width:min(100cqw, 100cqh, 420px);
     aspect-ratio:1;height:auto;max-width:100%;max-height:100%;
-    position:relative;
+    position:relative;flex:0 0 auto;
     display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
-    gap:clamp(7px,2vw,14px);padding:clamp(18px,3.6vw,26px) clamp(12px,2.8vw,18px) clamp(10px,2.4vw,16px);
+    gap:clamp(6px,1.8cqw,12px);padding:clamp(10px,2.6cqw,16px);
     border-radius:20px;
     background:
-      radial-gradient(ellipse at 50% 20%, rgba(160,240,120,.28), transparent 50%),
+      radial-gradient(ellipse at 50% 18%, rgba(160,240,120,.26), transparent 52%),
       radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.28), transparent 50%),
       repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
       linear-gradient(168deg,#249a52 0%, #178044 42%, #0e5230 100%);
@@ -1943,26 +1943,18 @@
     contain:layout style;
   }
   .bx-board::before{
-    content:"MAXGREEN";position:absolute;left:50%;top:6px;transform:translateX(-50%);
-    z-index:3;pointer-events:none;
-    font-family:Georgia,"Times New Roman",serif;font-weight:700;
-    font-size:clamp(9px,2.4vw,12px);letter-spacing:.28em;
-    color:#fff8c8;text-shadow:0 1px 0 #3a2208, 0 0 10px rgba(255,220,100,.45);
-  }
-  .bx-board::after{
-    content:"";position:absolute;inset:8px;border-radius:14px;pointer-events:none;z-index:0;
+    content:"";position:absolute;inset:6px;border-radius:14px;pointer-events:none;z-index:0;
     border:1px solid rgba(255,240,180,.14);
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);
   }
   .bx-hole{
-    position:relative;min-height:0;cursor:crosshair;z-index:1;
-    display:flex;align-items:flex-end;justify-content:center;
+    position:relative;min-width:0;min-height:0;cursor:crosshair;z-index:1;
     -webkit-tap-highlight-color:transparent;user-select:none;
     touch-action:manipulation;
   }
   .bx-hole:active{filter:brightness(1.12)}
   .bx-hole.smash::after{
-    content:"";position:absolute;inset:8% 12% 28%;border-radius:50%;
+    content:"";position:absolute;left:18%;right:18%;top:10%;bottom:34%;border-radius:50%;
     pointer-events:none;z-index:5;
     background:radial-gradient(circle, rgba(232,255,154,.55) 0%, transparent 70%);
     animation:bxSmash .22s ease-out forwards;
@@ -1971,12 +1963,14 @@
     0%{opacity:1;transform:scale(.55)}
     100%{opacity:0;transform:scale(1.35)}
   }
+  /* studna sahá skoro k okraji buňky – žeton má prostor a není uříznutý nahoře */
   .bx-well{
-    position:absolute;left:4%;right:4%;top:2%;bottom:18%;
+    position:absolute;left:6%;right:6%;top:0;bottom:26%;
     overflow:hidden;z-index:2;pointer-events:none;
+    border-radius:50% 50% 42% 42% / 38% 38% 48% 48%;
   }
   .bx-rim{
-    position:absolute;left:6%;right:6%;bottom:2%;height:44%;
+    position:absolute;left:4%;right:4%;bottom:0;height:48%;
     border-radius:50%;pointer-events:none;z-index:1;
     background:
       radial-gradient(ellipse at 50% 28%, #e0b86a 0%, #a07030 36%, #5c3814 70%, #2a1808 100%);
@@ -1986,7 +1980,7 @@
       inset 0 1px 0 rgba(255,240,200,.4);
   }
   .bx-pit{
-    position:absolute;left:14%;right:14%;bottom:7%;height:34%;
+    position:absolute;left:14%;right:14%;bottom:6%;height:36%;
     border-radius:50%;z-index:1;pointer-events:none;
     background:
       radial-gradient(circle at 50% 28%, #1a1410 0%, #0a0806 55%, #000 100%);
@@ -1996,17 +1990,17 @@
       0 1px 0 rgba(220,180,100,.22);
   }
   .bx-mole{
-    position:absolute;left:50%;bottom:0;width:90%;aspect-ratio:1;
-    margin-left:-45%;transform:translateY(115%) scale(.82);
+    position:absolute;left:50%;bottom:4%;width:78%;aspect-ratio:1;
+    margin-left:-39%;transform:translateY(118%) scale(.86);
     opacity:0;pointer-events:none;z-index:2;
     transition:transform .1s cubic-bezier(.15,1.5,.35,1), opacity .07s ease;
     filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));
   }
   .bx-mole.up{
-    transform:translateY(6%) scale(1);opacity:1;
+    transform:translateY(0) scale(1);opacity:1;
   }
   .bx-mole.hit{
-    transform:translateY(38%) scale(.58) rotate(-26deg);opacity:0;
+    transform:translateY(42%) scale(.56) rotate(-26deg);opacity:0;
     transition:transform .13s ease-in, opacity .13s ease-in;
   }
   .bx-mole .bx-face{
@@ -2014,35 +2008,32 @@
   }
   /* skutečný vsazený žeton + barevný lem podle typu */
   .bx-mole .bx-face .tok{
-    width:100%;height:100%;margin:0;font-size:clamp(20px,6.6vw,30px);
+    width:100%;height:100%;margin:0;font-size:clamp(18px,5.8cqw,28px);
     box-shadow:
       0 0 0 3px var(--ring, rgba(255,255,255,.4)),
       0 0 14px rgba(160,255,140,.35),
       0 7px 14px rgba(0,0,0,.5),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
+  /* hodnota uprostřed žetonu – žádné dolní popisky typu */
   .bx-mole .bx-tag{
-    position:absolute;left:50%;bottom:2%;transform:translateX(-50%);
-    z-index:3;min-width:72%;padding:3px 7px 4px;border-radius:10px;
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    z-index:3;min-width:70%;max-width:92%;padding:4px 6px;border-radius:999px;
     text-align:center;pointer-events:none;
-    background:rgba(6,18,10,.88);border:1px solid var(--ring, rgba(255,255,255,.3));
-    box-shadow:0 2px 8px rgba(0,0,0,.5);
+    background:rgba(6,18,10,.9);border:1px solid var(--ring, rgba(255,255,255,.35));
+    box-shadow:0 2px 8px rgba(0,0,0,.55);
   }
   .bx-mole .bx-tag b{
     display:block;font-family:var(--fun);font-weight:900;
-    font-size:clamp(12px,3.6vw,16px);line-height:1.05;
-    color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);
-  }
-  .bx-mole .bx-tag small{
-    display:block;font-size:clamp(7px,2vw,9px);font-weight:800;
-    color:rgba(255,255,255,.72);line-height:1;margin-top:1px;letter-spacing:.04em;
+    font-size:clamp(11px,3.4cqw,15px);line-height:1;
+    color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85);
   }
   .bx-mole.plus{--ring:#9dffc0}
-  .bx-mole.plus .bx-tag{background:rgba(8,42,22,.9);border-color:rgba(157,255,192,.55)}
+  .bx-mole.plus .bx-tag{background:rgba(8,42,22,.92);border-color:rgba(157,255,192,.6)}
   .bx-mole.plus .bx-tag b{color:#c8ffe0}
   .bx-mole.minus{--ring:#ff7a7a}
   .bx-mole.minus .bx-face .tok{filter:saturate(.8) brightness(.9)}
-  .bx-mole.minus .bx-tag{background:rgba(48,10,10,.92);border-color:rgba(255,120,120,.55)}
+  .bx-mole.minus .bx-tag{background:rgba(48,10,10,.94);border-color:rgba(255,120,120,.6)}
   .bx-mole.minus .bx-tag b{color:#ffb0b0}
   .bx-mole.bonus{--ring:#ffd56a}
   .bx-mole.bonus .bx-face .tok{
@@ -2052,20 +2043,20 @@
       0 7px 14px rgba(0,0,0,.5),
       inset 0 0 0 1px rgba(0,0,0,.28);
   }
-  .bx-mole.bonus .bx-tag{background:rgba(42,30,6,.92);border-color:rgba(255,213,106,.65)}
+  .bx-mole.bonus .bx-tag{background:rgba(42,30,6,.94);border-color:rgba(255,213,106,.7)}
   .bx-mole.bonus .bx-tag b{color:#ffe29a}
   .bx-mole.jack{--ring:#ffe29a}
   .bx-mole.jack .bx-face .tok{
     animation:bxJack .4s ease-in-out infinite alternate;
   }
-  .bx-mole.jack .bx-tag{background:rgba(40,28,8,.94);border-color:rgba(255,226,154,.75)}
+  .bx-mole.jack .bx-tag{background:rgba(40,28,8,.95);border-color:rgba(255,226,154,.8)}
   .bx-mole.jack .bx-tag b{color:#fff0b8}
   @keyframes bxJack{
     from{filter:brightness(1) saturate(1)}
     to{filter:brightness(1.22) saturate(1.15)}
   }
   .bx-pop{
-    position:absolute;left:50%;top:6%;z-index:4;pointer-events:none;
+    position:absolute;left:50%;top:2%;z-index:4;pointer-events:none;
     font-family:var(--fun);font-weight:900;font-size:clamp(15px,4.2vw,20px);
     transform:translate(-50%,0);opacity:0;
   }
@@ -2078,25 +2069,13 @@
     70%{opacity:1;transform:translate(-50%,-30px) scale(1.12)}
     100%{opacity:0;transform:translate(-50%,-48px) scale(1)}
   }
-  .bx-legend{
-    display:flex;flex-wrap:wrap;gap:5px;justify-content:center;flex:0 0 auto;
-    font-family:var(--fun);font-size:10px;font-weight:700;color:rgba(230,240,190,.7);
-  }
-  .bx-legend span{
-    padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.12);
-    background:rgba(0,0,0,.3);
-  }
-  .bx-legend .lg-p{color:#d4ff7a;border-color:rgba(180,255,90,.4)}
-  .bx-legend .lg-m{color:#ff9a9a;border-color:rgba(255,120,120,.35)}
-  .bx-legend .lg-b{color:#ffe29a;border-color:rgba(255,210,100,.4)}
   .bx-betrow{flex:0 0 auto}
 
+  /* ve hře ovladače zmizí, ale pořád drží místo – žádný skok plochy dolů */
   .bx-inner.busy .rl-tray,
-  .bx-inner.busy .rl-bottom{display:none}
-  .bx-inner.busy .bx-legend{display:none}
-  .bx-inner.busy .bx-betrow{display:none}
-  .bx-inner.busy .bx-board{
-    width:min(100cqw, 100cqh, 500px);
+  .bx-inner.busy .rl-bottom,
+  .bx-inner.busy .bx-betrow{
+    visibility:hidden;pointer-events:none;user-select:none;
   }
   .bx-inner.busy .bx-arena{cursor:crosshair}
 
@@ -2830,16 +2809,11 @@
       <div class="bx-hist" id="bxHist"></div>
       <div class="bx-score" id="bxScore">
         <div class="bx-sc-val" id="bxScVal">0</div>
-        <small id="bxScSub">vyber žeton · bouchni Maxgreena</small>
+        <small id="bxScSub">vyber žeton · bouchej</small>
       </div>
       <div class="bx-timer" id="bxTimer"><i id="bxTimerBar"></i></div>
       <div class="bx-arena">
         <div class="bx-board" id="bxBoard"></div>
-      </div>
-      <div class="bx-legend" id="bxLegend">
-        <span class="lg-p">+ násobek</span>
-        <span class="lg-m">− vyhni se</span>
-        <span class="lg-b">bonus žetony</span>
       </div>
       <div class="cf-betrow bx-betrow" id="bxBetRow"></div>
     </div>
@@ -7613,13 +7587,13 @@ function bxBuildBoard(){
     bxHideAll(true);
     return;
   }
-  bxBoardVer = 4;
+  bxBoardVer = 5;
   board.innerHTML = Array.from({length:BX_HOLES}, (_,i)=>
     '<div class="bx-hole" data-bx-hole="' + i + '">'
     + '<div class="bx-well">'
     +   '<div class="bx-mole" id="bxMole' + i + '">'
     +     '<div class="bx-face" id="bxFace' + i + '"></div>'
-    +     '<div class="bx-tag"><b></b><small></small></div>'
+    +     '<div class="bx-tag"><b></b></div>'
     +   '</div>'
     + '</div>'
     + '<div class="bx-pop" id="bxPop' + i + '"></div>'
@@ -7661,10 +7635,9 @@ function bxRollMole(band){
 }
 
 function bxFmtMole(kind, val, stake){
-  if(kind === 'bonus') return {big:'+' + fmt(Math.round(val * stake)), small:'bonus'};
-  if(kind === 'minus') return {big:'−×' + Math.abs(val), small:'pozor'};
-  /* plus / jack */
-  return {big:'×' + val, small: kind === 'jack' ? 'JACK' : 'bouchni'};
+  if(kind === 'bonus') return '+' + fmt(Math.round(val * stake));
+  if(kind === 'minus') return '−×' + Math.abs(val);
+  return '×' + val;
 }
 
 function bxMoleAlive(m){
@@ -7686,13 +7659,8 @@ function bxShowMole(i, kind, val){
   const lab = bxFmtMole(kind, val, t.cost);
   const face = el.querySelector('.bx-face');
   if(face) face.innerHTML = tokHTML(t, true);
-  const tag = el.querySelector('.bx-tag');
-  if(tag){
-    const b = tag.querySelector('b');
-    const s = tag.querySelector('small');
-    if(b) b.textContent = lab.big;
-    if(s) s.textContent = lab.small;
-  }
+  const tag = el.querySelector('.bx-tag b');
+  if(tag) tag.textContent = lab;
   /* force reflow před .up kvůli CSS přechodu */
   void el.offsetWidth;
   el.classList.add('up');
@@ -7772,7 +7740,7 @@ function bxPaintScore(playing){
   if(!playing && !bxBusy){
     el.className = 'bx-sc-val';
     setText(el, '0');
-    setText(sub, 'vyber žeton · bouchni Maxgreena');
+    setText(sub, 'vyber žeton · bouchej');
     return;
   }
   const v = Math.round(bxScore);
@@ -7905,7 +7873,7 @@ function bxEndRound(){
   }
 
   if(won > 0) toast((mult >= 3 ? '★ ' : '') + '×' + mult + '  +' + fmt(won));
-  else toast(raw < 0 ? 'Maxgreen tě trefil  −' + fmt(stake) : 'Nic  −' + fmt(stake));
+  else toast(raw < 0 ? 'Rudý zásah  −' + fmt(stake) : 'Nic  −' + fmt(stake));
 
   if(won > 0 || mult >= 1.5) bxShowFinal(mult, won, stake, raw < 0);
 
